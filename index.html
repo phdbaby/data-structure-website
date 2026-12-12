@@ -1,0 +1,2022 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>資料結構學習網站 — Python / SQL → C++</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #edf0f7;
+        --surface: #ffffff;
+        --surface-2: #e2e8f5;
+        --ink: #1d2436;
+        --muted: #5b657d;
+        --accent: #3355c8;
+        --accent-soft: #dbe4ff;
+        --accent-ink: #ffffff;
+        --good: #177245;
+        --good-bg: #dcf2e5;
+        --bad: #b3372f;
+        --bad-bg: #fbe3e0;
+        --line: #d3dae9;
+        --code-bg: #131927;
+        --code-ink: #e9edf9;
+        --code-label: #8fa1cf;
+        --amber: #b97a16;
+        --amber-bg: #fdf0d7;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1219;
+          --surface: #181d29;
+          --surface-2: #222a3e;
+          --ink: #e9ecf5;
+          --muted: #9aa5bf;
+          --accent: #8ba3ff;
+          --accent-soft: #26335f;
+          --accent-ink: #0e1424;
+          --good: #5fd598;
+          --good-bg: #173b2a;
+          --bad: #ff9d94;
+          --bad-bg: #452220;
+          --line: #2c3549;
+          --code-bg: #0a0d15;
+          --code-ink: #e9edf9;
+          --code-label: #7186b8;
+          --amber: #f0bd62;
+          --amber-bg: #3d2f12;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+      code, pre, .mono {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      /* ---------- Header ---------- */
+      .top {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        padding: 30px 0 26px;
+      }
+      .top h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; font-weight: 900; }
+      .top .sub { color: var(--muted); margin: 0 0 18px; max-width: 46em; }
+      .progress-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .progress-track {
+        flex: 1 1 220px; height: 12px; border-radius: 99px;
+        background: var(--surface-2); overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: var(--accent); border-radius: 99px;
+        transition: width .4s ease;
+      }
+      .progress-text { font-weight: 700; white-space: nowrap; }
+      .header-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        appearance: none; border: 1px solid var(--line); cursor: pointer;
+        background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 700; font-size: .95rem;
+        padding: 8px 16px; border-radius: 10px; min-height: 2.75rem;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .btn-done { background: var(--good); border-color: var(--good); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-done { color: #0c1a12; } }
+
+      /* ---------- Sections ---------- */
+      main { padding: 26px 0 60px; }
+      section.block { margin-bottom: 34px; }
+      h2.sec-title { font-size: 1.3rem; margin: 0 0 6px; font-weight: 900; }
+      .sec-note { color: var(--muted); margin: 0 0 16px; }
+
+      /* ---------- Today card ---------- */
+      .today-card {
+        background: var(--accent); color: var(--accent-ink);
+        border-radius: var(--radius); padding: 22px 24px;
+        display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+      }
+      .today-card .t-main { flex: 1 1 260px; }
+      .today-card .t-label { font-size: .85rem; opacity: .85; margin: 0; }
+      .today-card .t-title { font-size: 1.35rem; font-weight: 900; margin: 2px 0 4px; }
+      .today-card .t-sub { margin: 0; opacity: .9; font-size: .95rem; }
+      .today-card .btn { background: var(--surface); color: var(--ink); border: none; }
+
+      /* ---------- Schedule ---------- */
+      .topic-grid {
+        display: grid; gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+      .topic-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 18px;
+      }
+      .topic-card h3 { margin: 0 0 2px; font-size: 1.05rem; }
+      .topic-card h3 .en { color: var(--muted); font-weight: 500; font-size: .9rem; }
+      .topic-card .t-dates { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
+      .day-chips { display: flex; flex-direction: column; gap: 8px; }
+      .day-chip {
+        display: flex; align-items: center; gap: 10px; text-align: left;
+        width: 100%; padding: 9px 12px; min-height: 3rem;
+        background: var(--surface-2); border: 2px solid transparent;
+        border-radius: 10px; cursor: pointer; font: inherit; color: var(--ink);
+      }
+      .day-chip:hover { border-color: var(--accent); }
+      .day-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+      .day-chip .d-date { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+      .day-chip .d-name { flex: 1; font-weight: 500; font-size: .93rem; }
+      .day-chip .d-state { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+      .day-chip .d-state.done { color: var(--good); }
+      .day-chip .d-state.today { color: var(--amber); }
+      .topic-progress { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+
+      /* ---------- Lesson ---------- */
+      .lesson-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px;
+      }
+      .lesson-head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+      .lesson-head .l-main { flex: 1 1 280px; }
+      .lesson-head h3 { font-size: 1.45rem; margin: 0 0 4px; line-height: 1.3; }
+      .lesson-meta { color: var(--muted); margin: 0; font-size: .92rem; }
+      .day-nav { display: flex; gap: 8px; }
+      .day-nav .btn { padding: 8px 12px; }
+      .day-nav .btn:disabled { opacity: .4; cursor: default; }
+      .phase-banner {
+        margin: 16px 0; padding: 12px 16px; border-radius: 10px;
+        background: var(--amber-bg); color: var(--ink); font-size: .95rem;
+      }
+      .phase-banner strong { color: var(--amber); }
+      .lesson-card h4 {
+        font-size: 1.05rem; margin: 22px 0 8px;
+        padding-bottom: 4px; border-bottom: 2px solid var(--surface-2);
+      }
+      .points { margin: 0; padding-left: 1.3em; }
+      .points li { margin-bottom: 6px; }
+      .points code, .inline-code {
+        background: var(--surface-2); border-radius: 5px; padding: 1px 6px; font-size: .88em;
+      }
+      .code-block { margin: 10px 0 4px; border-radius: 10px; overflow: hidden; }
+      .code-block .code-label {
+        background: var(--code-bg); color: var(--code-label);
+        font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+        padding: 7px 14px 0;
+      }
+      .code-block pre {
+        margin: 0; background: var(--code-bg); color: var(--code-ink);
+        padding: 8px 14px 14px; overflow-x: auto; font-size: .88rem; line-height: 1.55;
+      }
+      .key-note {
+        background: var(--accent-soft); border-radius: 10px;
+        padding: 12px 16px; margin: 14px 0 0; font-size: .95rem;
+      }
+      .key-note strong { display: block; margin-bottom: 2px; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-q { margin: 18px 0; }
+      .quiz-q .q-text { font-weight: 700; margin: 0 0 8px; }
+      .quiz-q .q-text code { background: var(--surface-2); border-radius: 5px; padding: 1px 6px; font-size: .9em; }
+      .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+      .quiz-opt {
+        text-align: left; font: inherit; cursor: pointer; color: var(--ink);
+        background: var(--surface); border: 2px solid var(--line);
+        border-radius: 10px; padding: 10px 14px; min-height: 3rem;
+      }
+      .quiz-opt:hover { border-color: var(--accent); }
+      .quiz-opt code { font-size: .9em; }
+      .quiz-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .quiz-opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .quiz-opt:disabled { cursor: default; }
+      .quiz-feedback { margin: 8px 0 0; font-size: .93rem; display: none; }
+      .quiz-feedback.show { display: block; }
+      .quiz-feedback.ok { color: var(--good); }
+      .quiz-feedback.no { color: var(--bad); }
+      .quiz-score { font-weight: 700; margin-top: 6px; }
+
+      /* ---------- Notes & complete ---------- */
+      .notes-area { margin-top: 22px; }
+      .notes-area label { font-weight: 700; display: block; margin-bottom: 6px; }
+      .notes-area textarea {
+        width: 100%; min-height: 96px; resize: vertical;
+        font: inherit; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 10px 12px;
+      }
+      .notes-saved { color: var(--muted); font-size: .85rem; margin: 4px 0 0; min-height: 1.2em; }
+      .complete-row { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+      /* ---------- Fallback ---------- */
+      #fallback {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px;
+      }
+      #fallback h2 { margin-top: 0; }
+      #fallback table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+      #fallback th, #fallback td {
+        border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left;
+      }
+      .hidden { display: none !important; }
+      footer { color: var(--muted); font-size: .88rem; padding: 0 0 30px; }
+      @media (max-width: 560px) {
+        .top h1 { font-size: 1.55rem; }
+        .lesson-card { padding: 18px 16px; }
+        .today-card { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <h1>資料結構學習網站</h1>
+        <p class="sub">
+          用你已經會的 Python 和 SQL 出發，一步一步連到工作與面試需要的 C++。
+          全部 12 個主題、共 36 天：每個主題 Day 1 講概念、Day 2 講 C++ 細節、Day 3 做 Python ↔ C++ 練習。
+          進度、筆記和練習結果都會存在這個瀏覽器裡，關掉頁面再打開不會消失。
+        </p>
+        <div class="progress-row">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">已完成 0 / 36 天</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="jumpTodayBtn" type="button">前往今日課程</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="block" id="todaySection" aria-label="今日課程">
+        <div class="today-card" id="todayCard"></div>
+      </section>
+
+      <section class="block" id="lessonSection" aria-label="課程內容">
+        <h2 class="sec-title">課程內容</h2>
+        <p class="sec-note">從下方課表點選任何一天，就會在這裡打開那一天的課程。</p>
+        <div class="lesson-card" id="lessonCard"></div>
+      </section>
+
+      <section class="block" id="scheduleSection" aria-label="全部課表">
+        <h2 class="sec-title">全部課表（12/11 – 1/15）</h2>
+        <p class="sec-note">12 個主題 × 3 天。打勾的是已完成的日子，金色標籤是今天。</p>
+        <div class="topic-grid" id="topicGrid"></div>
+      </section>
+
+      <!-- 靜態後備內容：就算 JavaScript 沒有執行，頁面也會顯示課程總覽、
+           完整課表和第一天的完整課程，不會只剩下按鈕。 -->
+      <div id="fallback">
+        <h2>課程總覽</h2>
+        <p>
+          這門課給已經會一點 Python 和 SQL、但需要用 C++ 工作和面試的人。
+          學習順序固定是：<strong>概念（用 Python / SQL 理解）→ C++ 寫法 → 練習與面試題</strong>。
+          每天的目標不是背名詞，而是回答一個問題：<strong>手邊的資料，應該用哪種結構來裝？</strong>
+        </p>
+        <table>
+          <tr><th>主題</th><th>Python / SQL 對照</th><th>C++ 對照</th><th>日期</th></tr>
+          <tr><td>1. Vector 向量</td><td>list</td><td>std::vector</td><td>12/11 – 12/13</td></tr>
+          <tr><td>2. String 字串</td><td>str、VARCHAR</td><td>std::string</td><td>12/14 – 12/16</td></tr>
+          <tr><td>3. Hash Map 雜湊表</td><td>dict、主鍵查詢</td><td>std::unordered_map</td><td>12/17 – 12/19</td></tr>
+          <tr><td>4. Set 集合</td><td>set、DISTINCT</td><td>std::set / unordered_set</td><td>12/20 – 12/22</td></tr>
+          <tr><td>5. Stack 堆疊</td><td>list 的 append / pop</td><td>std::stack</td><td>12/23 – 12/25</td></tr>
+          <tr><td>6. Queue 佇列</td><td>collections.deque</td><td>std::queue / deque</td><td>12/26 – 12/28</td></tr>
+          <tr><td>7. Linked List 連結串列</td><td>用節點概念理解</td><td>std::list、自訂節點</td><td>12/29 – 12/31</td></tr>
+          <tr><td>8. Tree 樹</td><td>資料夾、parent_id</td><td>struct Node + 遞迴</td><td>1/1 – 1/3</td></tr>
+          <tr><td>9. Binary Search Tree 二元搜尋樹</td><td>排序 + 二分搜尋</td><td>std::map 的原理</td><td>1/4 – 1/6</td></tr>
+          <tr><td>10. Heap 堆積 / 優先佇列</td><td>heapq</td><td>std::priority_queue</td><td>1/7 – 1/9</td></tr>
+          <tr><td>11. Graph 圖</td><td>邊的表格 (from, to)</td><td>鄰接串列 + BFS / DFS</td><td>1/10 – 1/12</td></tr>
+          <tr><td>12. 選對結構 + 總複習</td><td>需求 → 結構對照表</td><td>STL 總整理 + 面試框架</td><td>1/13 – 1/15</td></tr>
+        </table>
+
+        <h2 style="margin-top:28px;">第一課：Vector Day 1 — 先懂概念</h2>
+        <p>
+          資料結構就是「整理資料的方法」，目的是讓程式找資料、加資料、刪資料的時候更輕鬆。
+          Vector 是最基本的一種：把資料排成一列，每個位置有一個編號（index），從 0 開始。
+        </p>
+        <p>Python 你已經這樣寫過了：</p>
+        <div class="code-block">
+          <div class="code-label">PYTHON</div>
+          <pre>prices = [100, 105, 98]
+prices.append(110)     # 在最後面加一個
+print(prices[0])       # 100，用 index 直接拿
+print(len(prices))     # 4</pre>
+        </div>
+        <p>C++ 裡同樣的東西叫 <span class="mono">std::vector</span>：</p>
+        <div class="code-block">
+          <div class="code-label">C++</div>
+          <pre>#include &lt;vector&gt;
+
+std::vector&lt;int&gt; prices = {100, 105, 98};
+prices.push_back(110);      // Python 的 append
+int first = prices[0];      // 100
+int count = prices.size();  // Python 的 len()</pre>
+        </div>
+        <p>
+          重點：因為資料在記憶體裡是緊緊排在一起的，電腦可以用 index 一次跳到任何位置，
+          所以「用 index 取值」非常快，時間複雜度是 O(1)。
+          但如果要在中間插入或刪除，後面的資料都要搬家，就變慢了（O(n)）。
+        </p>
+        <p>互動版課程（練習題、進度勾選、筆記）需要 JavaScript 才能運作；如果這個區塊一直停留在頁面上，請確認瀏覽器有開啟 JavaScript。</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>課程期間：2026 年 12 月 11 日（五）至 2027 年 1 月 15 日（五），每天一課。進度、筆記與練習結果只存在你目前使用的瀏覽器中。</p>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+
+      /* 課程資料：12 個主題，每個主題 3 天。
+         Day 1 = 概念（Python / SQL），Day 2 = C++ 細節，Day 3 = 練習。 */
+      var TOPICS = [
+        {
+          zh: "Vector 向量",
+          en: "std::vector",
+          days: [
+            {
+              title: "先懂概念：一排有編號的盒子",
+              phase: "Day 1 · 概念（用 Python 理解）",
+              points: [
+                "資料結構就是整理資料的方法，目的是讓「找、加、刪」變輕鬆，先別背名詞，先想需求。",
+                "Vector 把資料排成一列，每個位置有編號（index），從 0 開始。",
+                "因為資料在記憶體裡緊緊相鄰，電腦能用 index 一次跳到任何位置，所以取值是 O(1)。",
+                "SQL 小提醒：資料表裡的列（row）沒有保證順序，除非你寫 ORDER BY；vector 則永遠保持你放的順序。"
+              ],
+              pyLabel: "PYTHON — 你已經會的寫法",
+              py: "prices = [100, 105, 98]\nprices.append(110)     # 在最後面加一個\nprint(prices[0])       # 100\nprint(len(prices))     # 4",
+              cppLabel: "C++ — 同一個概念",
+              cpp: "#include <vector>\n\nstd::vector<int> prices = {100, 105, 98};\nprices.push_back(110);      // append\nint first = prices[0];      // 100\nint count = prices.size();  // len()",
+              note: "今天只要記住一句話：vector = 有順序、用 index 很快、用值找東西很慢（要一個一個看，O(n)）。",
+              quiz: [
+                {
+                  q: "用 index 拿 vector 裡第 50 個元素，時間複雜度是？",
+                  opts: ["O(1)", "O(n)", "O(log n)"],
+                  ans: 0,
+                  why: "資料連續排列，電腦直接算出位置跳過去，跟資料量無關。"
+                },
+                {
+                  q: "在 vector 裡找「值等於 98 的元素在哪」，最壞情況是？",
+                  opts: ["O(1)", "O(log n)", "O(n)，可能要全部看完"],
+                  ans: 2,
+                  why: "vector 沒有幫你建索引，只能從頭一個一個比對。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：size、capacity 與常用操作",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "size() 是現在有幾個元素；capacity() 是預留了幾個位置。面試很愛問這個。",
+                "裝滿了再 push_back，vector 會換一塊大約兩倍大的記憶體，把舊資料搬過去。搬家偶爾慢，但很少發生，所以平均還是 O(1)。",
+                "prices[i] 不做檢查，越界可能當機或出現怪行為；prices.at(i) 會檢查並丟出錯誤，學習階段先用 at() 比較安全。",
+                "C++ 的 vector 只能裝同一種型別：vector<int> 裝整數、vector<string> 裝字串，不像 Python list 可以混裝。"
+              ],
+              pyLabel: "PYTHON — 對照記憶",
+              py: "names = [\"Amy\", \"Ben\"]\nnames.append(\"Coco\")\nprint(names[-1])   # Coco，最後一個",
+              cppLabel: "C++ — 常用操作一次看",
+              cpp: "#include <vector>\n#include <string>\n\nstd::vector<std::string> names = {\"Amy\", \"Ben\"};\nnames.push_back(\"Coco\");   // 加在最後\nnames.back();              // \"Coco\"\nnames.front();             // \"Amy\"\nnames.pop_back();          // 拿掉最後一個\nnames.empty();             // 是否為空\n\nfor (std::string n : names) {\n    // 一個一個拿出來，像 Python 的 for n in names\n}",
+              note: "面試高頻題：「在 vector 最前面插入 10,000 筆資料快不快？」答案：慢，O(n)，因為每次插入，後面所有元素都要往後搬一格。",
+              quiz: [
+                {
+                  q: "size() 和 capacity() 的關係，哪個正確？",
+                  opts: [
+                    "size 永遠等於 capacity",
+                    "size 是目前元素數，capacity 是預留位置數，capacity >= size",
+                    "capacity 是目前元素數"
+                  ],
+                  ans: 1,
+                  why: "capacity 是預留的空間，只會大於或等於 size。"
+                },
+                {
+                  q: "學習階段，哪種取值方式比較安全？",
+                  opts: ["prices[i]", "prices.at(i)，會檢查範圍", "兩者一樣"],
+                  ans: 1,
+                  why: "at() 越界會丟出例外讓你發現錯誤；[] 不檢查，錯誤更難找。"
+                }
+              ]
+            },
+            {
+              title: "練習日：Python ↔ C++ 互譯 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "今天的任務：把 Python 的 list 操作，一個一個翻成 C++ vector 的寫法。",
+                "翻譯口訣：append → push_back、len() → size()、list[-1] → back()、del list[-1] → pop_back()。",
+                "面試時不要只寫程式，還要說出你選 vector 的理由：有順序、常用 index 取值、主要在尾端新增。"
+              ],
+              pyLabel: "PYTHON — 今天的起點題",
+              py: "scores = [80, 92]\nscores.append(75)\nprint(scores[1])     # ?\nprint(len(scores))   # ?",
+              cppLabel: "C++ — 翻譯後的樣子",
+              cpp: "#include <vector>\n\nstd::vector<int> scores = {80, 92};\nscores.push_back(75);\n// scores[1] 是 92，scores.size() 是 3",
+              note: "做完下面的題目，再自己動手把 Python 那段完整翻成 C++，並在筆記區寫下你卡住的地方。",
+              quiz: [
+                {
+                  q: "Python 的 scores.append(75)，C++ 要寫？",
+                  opts: ["scores.add(75)", "scores.push_back(75)", "scores.insert_end(75)"],
+                  ans: 1,
+                  why: "vector 在尾端新增的函式叫 push_back。"
+                },
+                {
+                  q: "上面 Python 程式 print(scores[1]) 會印出？",
+                  opts: ["80", "92", "75"],
+                  ans: 1,
+                  why: "index 從 0 開始：[0]=80、[1]=92、[2]=75。"
+                },
+                {
+                  q: "哪種需求最適合用 vector？",
+                  opts: [
+                    "資料有順序，常要用位置取值，大多在尾端新增",
+                    "常常要在最前面插入",
+                    "要用名字當 key 查資料"
+                  ],
+                  ans: 0,
+                  why: "前面插入是 vector 的弱點；用 key 查資料是 hash map 的工作。"
+                },
+                {
+                  q: "面試題：vector 中間刪除一個元素，為什麼是 O(n)？",
+                  opts: [
+                    "因為要重新排序",
+                    "因為後面的元素要全部往前搬一格補空位",
+                    "因為要檢查型別"
+                  ],
+                  ans: 1,
+                  why: "vector 必須保持連續排列，刪除後要把後面的元素逐一往前移。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "String 字串",
+          en: "std::string",
+          days: [
+            {
+              title: "先懂概念：字串就是字元排成一列",
+              phase: "Day 1 · 概念（用 Python / SQL 理解）",
+              points: [
+                "字串（string）本質上是字元（char）排成的序列，所以很多 vector 的觀念可以搬過來：有 index、可以算長度。",
+                "大差異：Python 的 str 不能改（immutable），改字串等於做一個新的；C++ 的 std::string 可以直接改。",
+                "SQL 對照：VARCHAR / TEXT 是存文字的欄位型別，LENGTH(name) 就像 Python 的 len()。"
+              ],
+              pyLabel: "PYTHON / SQL — 你已經會的",
+              py: "word = \"hello\"\nprint(word[1])      # 'e'\nprint(len(word))    # 5\n# SQL: SELECT LENGTH(name) FROM users;",
+              cppLabel: "C++ — std::string",
+              cpp: "#include <string>\n\nstd::string word = \"hello\";\nchar c = word[1];        // 'e'\nint n = word.size();     // 5\nword[0] = 'H';           // 可以改！變成 \"Hello\"",
+              note: "記住：Python 改字串是「換一個新的」，C++ 改字串是「直接改原本的」。這個差異面試偶爾會問。",
+              quiz: [
+                {
+                  q: "std::string 和 Python str 最大的行為差異是？",
+                  opts: [
+                    "C++ 字串沒有 index",
+                    "C++ 的 std::string 可以直接修改內容，Python str 不行",
+                    "Python 字串不能算長度"
+                  ],
+                  ans: 1,
+                  why: "Python str 是 immutable；std::string 是 mutable。"
+                },
+                {
+                  q: "\"hello\"[1] 是哪個字元？",
+                  opts: ["h", "e", "l"],
+                  ans: 1,
+                  why: "index 從 0 開始，[0]='h'、[1]='e'。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：substr、find 與串接",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "substr(pos, len)：從 pos 開始，取 len 個字元。跟 Python 的切片 s[a:b] 很像，但參數是「起點 + 長度」。",
+                "find(\"x\")：找子字串第一次出現的位置；找不到會回傳 std::string::npos。",
+                "用 + 或 += 串接字串很方便；在迴圈裡大量串接時，用 += 加到同一個字串上，比每次做新的更有效率。",
+                "比較字串直接用 ==，不用像 C 語言那樣呼叫 strcmp。"
+              ],
+              pyLabel: "PYTHON — 切片與搜尋",
+              py: "s = \"data structure\"\nprint(s[0:4])        # 'data'\nprint(s.find(\"str\")) # 5，找不到回傳 -1",
+              cppLabel: "C++ — 對應寫法",
+              cpp: "#include <string>\n\nstd::string s = \"data structure\";\nstd::string a = s.substr(0, 4);   // \"data\"\nsize_t pos = s.find(\"str\");       // 5\nif (pos == std::string::npos) {\n    // 找不到的時候走這裡\n}\ns += \"s\";   // 串接，變成 \"data structures\"",
+              note: "易錯點：Python find 找不到回傳 -1，C++ 回傳 npos。把 npos 當成一般數字去用，是新手常見 bug。",
+              quiz: [
+                {
+                  q: "s = \"data structure\"，s.substr(5, 3) 是？",
+                  opts: ["\"dat\"", "\"str\"", "\"ata\""],
+                  ans: 1,
+                  why: "從 index 5 開始取 3 個字元：s、t、r。"
+                },
+                {
+                  q: "C++ 的 find 找不到子字串時回傳什麼？",
+                  opts: ["-1", "0", "std::string::npos"],
+                  ans: 2,
+                  why: "npos 是一個特殊的大數值，專門表示「沒找到」。"
+                }
+              ]
+            },
+            {
+              title: "練習日：字串處理互譯 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "今天練習三個最常見的字串任務：算長度、取子字串、找關鍵字。",
+                "面試常考：反轉字串、判斷回文（palindrome，正著讀反著讀一樣）。先想用 index 從兩端往中間比。",
+                "寫 C++ 時記得 #include <string>，字串用雙引號、單一字元用單引號。"
+              ],
+              pyLabel: "PYTHON — 回文判斷",
+              py: "def is_pal(s):\n    return s == s[::-1]\n\nprint(is_pal(\"level\"))  # True",
+              cppLabel: "C++ — 兩端夾擊寫法",
+              cpp: "#include <string>\n\nbool isPal(std::string s) {\n    int i = 0;\n    int j = (int)s.size() - 1;\n    while (i < j) {\n        if (s[i] != s[j]) return false;\n        i++; j--;\n    }\n    return true;\n}",
+              note: "回文題的關鍵想法：左右各放一個 index，往中間走，遇到不同就回傳 false。這是面試很愛的「雙指標」入門題。",
+              quiz: [
+                {
+                  q: "判斷回文時，雙指標的做法是？",
+                  opts: [
+                    "把字串排序後比較",
+                    "左右 index 往中間移動，逐一比較對應字元",
+                    "把字串放進 hash map"
+                  ],
+                  ans: 1,
+                  why: "兩端往中間比對，全部相同才是回文，時間 O(n)、額外空間 O(1)。"
+                },
+                {
+                  q: "Python 的 s[::-1] 在 C++ 沒有直接對應，通常怎麼做？",
+                  opts: [
+                    "用迴圈從尾到頭把字元放進新字串，或用雙指標原地交換",
+                    "用 find()",
+                    "做不到"
+                  ],
+                  ans: 0,
+                  why: "C++ 沒有切片反轉語法，要用迴圈或 std::reverse。"
+                },
+                {
+                  q: "std::string s = \"abc\"; s.size() 是？",
+                  opts: ["2", "3", "4"],
+                  ans: 1,
+                  why: "size() 是字元個數，\"abc\" 有 3 個字元。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Hash Map 雜湊表",
+          en: "std::unordered_map",
+          days: [
+            {
+              title: "先懂概念：用 key 直接查 value",
+              phase: "Day 1 · 概念（用 Python / SQL 理解）",
+              points: [
+                "Hash map 存的是「key → value」配對：用名字查電話、用員工編號查員工資料。",
+                "背後的魔法是 hash function：把 key 換算成一個位置，直接跳過去拿，所以平均查詢是 O(1)。",
+                "SQL 對照超好懂：用主鍵（primary key）查一列資料，資料庫也是靠索引直接跳過去，不是一列一列掃（那叫 full table scan，就是 O(n)）。"
+              ],
+              pyLabel: "PYTHON — dict",
+              py: "phone = {\"Amy\": \"0912\", \"Ben\": \"0933\"}\nprint(phone[\"Amy\"])     # 0912\nphone[\"Coco\"] = \"0955\"  # 新增一筆",
+              cppLabel: "SQL — 同一個想法",
+              cpp: "-- 用主鍵查一列：靠索引直接定位，概念上就是 hash 查詢\nSELECT * FROM users WHERE id = 42;",
+              note: "今天的核心句：需要「用 key 快速查 value」的時候，不要用 vector 慢慢找，改用 hash map。",
+              quiz: [
+                {
+                  q: "Hash map 平均查詢時間是？",
+                  opts: ["O(n)", "O(1)", "O(n log n)"],
+                  ans: 1,
+                  why: "靠 hash function 直接算出存放位置，平均一步到位。"
+                },
+                {
+                  q: "SQL 用主鍵查一列，和哪個概念最像？",
+                  opts: ["vector 線性搜尋", "hash map 用 key 查 value", "stack 的 pop"],
+                  ans: 1,
+                  why: "兩者都是用 key 透過索引直接定位，不用逐筆掃描。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：unordered_map 的增查刪",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "宣告要寫兩個型別：unordered_map<string, int> 是 key 為字串、value 為整數。",
+                "m[key] 可以取值也可以賦值；但要注意：用 [] 查一個不存在的 key，會自動幫你插入一個預設值！只想查詢時，先用 find() 或 count() 確認存在。",
+                "find(key) 回傳 iterator，找不到會等於 m.end()。count(key) 回傳 0 或 1，最適合拿來判斷「在不在」。",
+                "unordered_map 不保證順序；需要排序好的 key 時，改用 std::map（Day 9 會講，它的背後是搜尋樹）。"
+              ],
+              pyLabel: "PYTHON — 安全查詢",
+              py: "ages = {\"Amy\": 30}\nif \"Ben\" in ages:\n    print(ages[\"Ben\"])\n# Python 用 in 先確認，C++ 用 count / find",
+              cppLabel: "C++ — unordered_map",
+              cpp: "#include <unordered_map>\n#include <string>\n\nstd::unordered_map<std::string, int> ages;\nages[\"Amy\"] = 30;              // 新增 / 修改\nif (ages.count(\"Ben\")) {        // 先確認在不在\n    int b = ages[\"Ben\"];\n}\nages.erase(\"Amy\");              // 刪除\nint n = ages.size();             // 有幾筆",
+              note: "面試地雷：用 [] 讀不存在的 key 會默默新增一筆，讓 size() 變大。養成習慣：讀之前先 count()。",
+              quiz: [
+                {
+                  q: "只想確認 key 在不在，不想改動資料，該用？",
+                  opts: ["m[key]", "m.count(key)", "m.push_back(key)"],
+                  ans: 1,
+                  why: "count 只查詢不修改；[] 在 key 不存在時會自動插入。"
+                },
+                {
+                  q: "unordered_map 的元素順序是？",
+                  opts: ["照 key 排序", "照插入順序", "不保證任何順序"],
+                  ans: 2,
+                  why: "順序由 hash 決定；要排序用 std::map。"
+                }
+              ]
+            },
+            {
+              title: "練習日：計數字頻率 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "Hash map 最經典的面試題：數字出現次數（frequency count）。看到「數每個東西出現幾次」，直接想到 hash map。",
+                "做法只有一行核心：freq[x]++。不存在的 key 預設值是 0，加一正好變 1，這時候 [] 的自動插入反而很好用。",
+                "延伸題：找第一個只出現一次的元素 — 先用 map 數次數，再照原順序找 count == 1 的。"
+              ],
+              pyLabel: "PYTHON — 數字頻率",
+              py: "nums = [1, 2, 2, 3, 2]\nfreq = {}\nfor x in nums:\n    freq[x] = freq.get(x, 0) + 1\nprint(freq)   # {1: 1, 2: 3, 3: 1}",
+              cppLabel: "C++ — 同一題",
+              cpp: "#include <unordered_map>\n#include <vector>\n\nstd::vector<int> nums = {1, 2, 2, 3, 2};\nstd::unordered_map<int, int> freq;\nfor (int x : nums) {\n    freq[x]++;        // 不存在自動從 0 開始\n}\n// freq[2] == 3",
+              note: "面試回答模板：「我用 hash map 數頻率，時間 O(n)、空間 O(n)。如果用排序再數，時間會變 O(n log n)，所以 map 比較好。」",
+              quiz: [
+                {
+                  q: "C++ 裡 freq[x]++，當 x 第一次出現時為什麼正確？",
+                  opts: [
+                    "因為會出錯，必須先檢查",
+                    "因為 [] 會自動插入預設值 0，再 ++ 變成 1",
+                    "因為 vector 幫忙初始化"
+                  ],
+                  ans: 1,
+                  why: "int 的預設值是 0，所以第一次 ++ 正好得到 1。"
+                },
+                {
+                  q: "「找兩個數相加等於 target」面試題，用 hash map 的好處是？",
+                  opts: [
+                    "可以把查詢另一個數的時間從 O(n) 降到 O(1)，整體 O(n)",
+                    "可以不用寫迴圈",
+                    "可以自動排序"
+                  ],
+                  ans: 0,
+                  why: "邊走邊查「target - x 在不在 map 裡」，每步都是 O(1) 查詢。"
+                },
+                {
+                  q: "Hash map 最壞情況（大量碰撞）查詢可能退化成？",
+                  opts: ["O(1)", "O(log n)", "O(n)"],
+                  ans: 2,
+                  why: "很多 key 擠到同一個位置時會退化成線性搜尋；面試提到這點會加分。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Set 集合",
+          en: "std::set / std::unordered_set",
+          days: [
+            {
+              title: "先懂概念：只在乎「有沒有」，而且不重複",
+              phase: "Day 1 · 概念（用 Python / SQL 理解）",
+              points: [
+                "Set 只存 key 本身、沒有 value，而且同一個值只能存一份 — 重複插入不會有兩份。",
+                "它回答的問題只有一個：「這個東西在不在裡面？」例如：這個 email 註冊過了嗎？這個單字看過了嗎？",
+                "SQL 對照：SELECT DISTINCT 就是把重複去掉，只留一份；UNIQUE 限制則是規定欄位不能重複。"
+              ],
+              pyLabel: "PYTHON — set",
+              py: "seen = set()\nseen.add(\"a\")\nseen.add(\"a\")     # 再加一次，還是只有一份\nprint(len(seen))   # 1\nprint(\"a\" in seen) # True",
+              cppLabel: "SQL — DISTINCT",
+              cpp: "SELECT DISTINCT city FROM users;\n-- 不管 city 出現幾次，結果每個只留一份",
+              note: "選結構口訣：需要「去重複」或「快速判斷在不在」，先想到 set。",
+              quiz: [
+                {
+                  q: "Set 和 hash map 最大的差別是？",
+                  opts: [
+                    "Set 只有 key、沒有 value，而且不存重複值",
+                    "Set 不能查詢",
+                    "Set 一定有順序"
+                  ],
+                  ans: 0,
+                  why: "Map 是 key→value 配對；set 只存 key 本身。"
+                },
+                {
+                  q: "同一個值插入 set 三次，size() 是？",
+                  opts: ["3", "1", "0"],
+                  ans: 1,
+                  why: "Set 保證不重複，重複插入會被忽略。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：set（有序）vs unordered_set（快速）",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "std::set：元素自動由小到大排序，增查刪都是 O(log n)，背後是平衡二元搜尋樹。",
+                "std::unordered_set：用 hash，平均 O(1)，但沒有順序。",
+                "選擇方法：需要「照順序拿出來」或「找最接近的值」用 set；只需要「在不在」用 unordered_set。",
+                "兩個都用 insert() 新增、count() 判斷存在、erase() 刪除，跟 map 的用法很像，學一次用兩邊。"
+              ],
+              pyLabel: "PYTHON — 對照",
+              py: "s = {3, 1, 2}\nprint(sorted(s))   # [1, 2, 3]\n# Python 的 set 無序，要排序另外用 sorted()",
+              cppLabel: "C++ — std::set 自動排序",
+              cpp: "#include <set>\n#include <unordered_set>\n\nstd::set<int> s;\ns.insert(3); s.insert(1); s.insert(2);\nfor (int x : s) { /* 依序 1, 2, 3 */ }\n\nstd::unordered_set<int> fast;\nfast.insert(10);\nbool has = fast.count(10);   // 1，平均 O(1)",
+              note: "面試常問：「set 和 unordered_set 怎麼選？」答：要順序或範圍查詢選 set（O(log n)）；只要存在判斷選 unordered_set（平均 O(1)）。",
+              quiz: [
+                {
+                  q: "需要把元素由小到大依序印出，該用？",
+                  opts: ["std::unordered_set", "std::set", "std::vector 一定比較好"],
+                  ans: 1,
+                  why: "std::set 內部保持排序，遍歷就是由小到大。"
+                },
+                {
+                  q: "std::set 查詢一個元素的時間是？",
+                  opts: ["O(1)", "O(log n)", "O(n)"],
+                  ans: 1,
+                  why: "背後是平衡搜尋樹，每次比較就排除一半範圍。"
+                }
+              ]
+            },
+            {
+              title: "練習日：去重複 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "經典題 1：陣列有沒有重複元素？全部丟進 set，比較 size 有沒有變小，或插入時發現已存在。",
+                "經典題 2：兩個名單的交集 — 把一份放進 set，再逐一檢查另一份在不在。",
+                "回答面試題時記得報複雜度：用 set 是時間 O(n)、空間 O(n)；用雙迴圈是 O(n²)，先講出差距。"
+              ],
+              pyLabel: "PYTHON — 檢查重複",
+              py: "nums = [1, 2, 3, 2]\nhas_dup = len(nums) != len(set(nums))\nprint(has_dup)   # True",
+              cppLabel: "C++ — 同一題",
+              cpp: "#include <unordered_set>\n#include <vector>\n\nstd::vector<int> nums = {1, 2, 3, 2};\nstd::unordered_set<int> seen;\nbool hasDup = false;\nfor (int x : nums) {\n    if (seen.count(x)) hasDup = true;\n    seen.insert(x);\n}",
+              note: "小技巧：邊走邊檢查「在不在 set 裡」，比全部放完再比 size 更早發現重複，也更好在面試中解釋。",
+              quiz: [
+                {
+                  q: "用 set 檢查陣列有無重複，時間複雜度是？",
+                  opts: ["O(n²)", "O(n)（unordered_set 平均）", "O(1)"],
+                  ans: 1,
+                  why: "每個元素做一次平均 O(1) 的查詢與插入，共 n 個元素。"
+                },
+                {
+                  q: "找兩個名單的交集，set 的角色是？",
+                  opts: [
+                    "把一份名單放進 set，另一份逐一查在不在",
+                    "把兩份名單排序",
+                    "計算總和"
+                  ],
+                  ans: 0,
+                  why: "交集 = 在兩邊都出現的元素，set 讓「在不在」變成 O(1) 查詢。"
+                },
+                {
+                  q: "需求：「印出所有不重複的城市，並由小到大排序」該選？",
+                  opts: ["std::unordered_set", "std::set", "std::stack"],
+                  ans: 1,
+                  why: "去重複 + 排序，std::set 兩件事一次完成。"
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      TOPICS.push(
+        {
+          zh: "Stack 堆疊",
+          en: "std::stack",
+          days: [
+            {
+              title: "先懂概念：後進先出（LIFO）",
+              phase: "Day 1 · 概念（用生活和 Python 理解）",
+              points: [
+                "Stack 像一疊盤子：只能從最上面放、從最上面拿。最後放上去的，最先被拿走，叫 LIFO（Last In, First Out）。",
+                "生活例子：瀏覽器的上一頁、編輯器的復原（undo）、函式呼叫的順序，全都是 stack。",
+                "Python 沒有獨立的 stack 型別，直接用 list：append() 是 push、pop() 是拿最上面，剛好就是 stack 的行為。"
+              ],
+              pyLabel: "PYTHON — list 當 stack 用",
+              py: "stack = []\nstack.append(\"page A\")\nstack.append(\"page B\")\nprint(stack.pop())   # page B，最後進來的先出去",
+              cppLabel: "C++ — 先看長相，明天細講",
+              cpp: "#include <stack>\n#include <string>\n\nstd::stack<std::string> st;\nst.push(\"page A\");\nst.push(\"page B\");\nst.top();   // \"page B\"，只看不拿\nst.pop();   // 把 \"page B\" 拿掉",
+              note: "Stack 只開放一端：你不能拿中間的東西，也不能用 index。這種「限制」反而是它的價值 — 保證了先後關係。",
+              quiz: [
+                {
+                  q: "依序 push 1、2、3，再 pop 一次，拿出來的是？",
+                  opts: ["1", "2", "3"],
+                  ans: 2,
+                  why: "LIFO：最後 push 的 3 在最上面，先被拿出來。"
+                },
+                {
+                  q: "哪個功能最像 stack？",
+                  opts: ["排隊買票", "編輯器的復原（undo）", "用名字查電話"],
+                  ans: 1,
+                  why: "復原永遠先撤銷最近的一步，正是後進先出。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：push / pop / top 與使用時機",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "std::stack 只有五個常用操作：push、pop、top、empty、size，全部 O(1)。",
+                "注意：pop() 只移除、不回傳值；要先用 top() 拿值，再 pop()。這跟 Python 的 pop() 會回傳值不一樣，是新手最常踩的坑。",
+                "top() 之前一定要先確認 !empty()，對空 stack 呼叫 top() 是未定義行為。",
+                "Stack 不能遍歷（沒有 iterator），想看裡面全部內容，只能一個一個 pop 出來。"
+              ],
+              pyLabel: "PYTHON — pop 會回傳值",
+              py: "stack = [1, 2, 3]\nx = stack.pop()   # x = 3，同時移除",
+              cppLabel: "C++ — 先 top 再 pop",
+              cpp: "#include <stack>\n\nstd::stack<int> st;\nst.push(1); st.push(2); st.push(3);\nif (!st.empty()) {\n    int x = st.top();   // x = 3\n    st.pop();           // 再移除，pop 不回傳值\n}",
+              note: "面試小提醒：寫 C++ stack 時，口頭說出「pop 不回傳值，所以先 top 再 pop」，面試官會知道你真的寫過。",
+              quiz: [
+                {
+                  q: "C++ 的 st.pop() 會發生什麼事？",
+                  opts: [
+                    "回傳並移除最上面的元素",
+                    "只移除最上面的元素，不回傳值",
+                    "清空整個 stack"
+                  ],
+                  ans: 1,
+                  why: "std::stack 的 pop 回傳 void；要值先用 top()。"
+                },
+                {
+                  q: "呼叫 top() 之前必須先確認？",
+                  opts: ["size() > 100", "!empty()", "已經排序"],
+                  ans: 1,
+                  why: "對空的 stack 呼叫 top() 是未定義行為，可能當機。"
+                }
+              ]
+            },
+            {
+              title: "練習日：括號配對 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "Stack 最經典的面試題：括號配對。遇到左括號 push，遇到右括號就檢查 stack 最上面是不是配對的左括號。",
+                "為什麼用 stack？因為括號是「最後打開的，最先關上」，正好是 LIFO。",
+                "同類題：用 stack 反轉字串、用 stack 評估後序運算式（postfix），想法都是「先存起來，之後照相反順序處理」。"
+              ],
+              pyLabel: "PYTHON — 括號配對",
+              py: "def valid(s):\n    st = []\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for ch in s:\n        if ch in \"([{\":\n            st.append(ch)\n        elif not st or st.pop() != pairs[ch]:\n            return False\n    return not st\n\nprint(valid(\"([])\"))  # True",
+              cppLabel: "C++ — 同一題",
+              cpp: "#include <stack>\n#include <string>\n\nbool valid(std::string s) {\n    std::stack<char> st;\n    for (char ch : s) {\n        if (ch == '(' || ch == '[' || ch == '{') {\n            st.push(ch);\n        } else {\n            if (st.empty()) return false;\n            char top = st.top(); st.pop();\n            if (ch == ')' && top != '(') return false;\n            if (ch == ']' && top != '[') return false;\n            if (ch == '}' && top != '{') return false;\n        }\n    }\n    return st.empty();\n}",
+              note: "最後一行 return st.empty() 很重要：字串走完後 stack 還有左括號，代表有括號沒關上，也算不合法。",
+              quiz: [
+                {
+                  q: "括號配對為什麼適合用 stack？",
+                  opts: [
+                    "因為括號需要排序",
+                    "因為最後打開的括號最先關上，符合 LIFO",
+                    "因為 stack 查詢最快"
+                  ],
+                  ans: 1,
+                  why: "巢狀括號的開關順序天然就是後進先出。"
+                },
+                {
+                  q: "字串 \"([)]\" 合法嗎？",
+                  opts: ["合法", "不合法", "看編譯器"],
+                  ans: 1,
+                  why: "遇到 ) 時最上面是 [，配不上，所以不合法。"
+                },
+                {
+                  q: "字串走完後 stack 不是空的，代表？",
+                  opts: ["完全合法", "有左括號沒有被關上，不合法", "stack 壞掉了"],
+                  ans: 1,
+                  why: "剩下的左括號都缺少對應的右括號。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Queue 佇列",
+          en: "std::queue / std::deque",
+          days: [
+            {
+              title: "先懂概念：先進先出（FIFO）",
+              phase: "Day 1 · 概念（用生活和 Python 理解）",
+              points: [
+                "Queue 像排隊買票：先來的人先被服務，叫 FIFO（First In, First Out），跟 stack 正好相反。",
+                "生活例子：印表機的工作排程、客服等待順序、訊息排隊等待處理。",
+                "Python 用 collections.deque：append() 從尾端加入、popleft() 從頭取出，兩邊都是 O(1)。注意：不要用 list 的 pop(0)，那是 O(n)。"
+              ],
+              pyLabel: "PYTHON — deque",
+              py: "from collections import deque\n\nq = deque()\nq.append(\"job 1\")\nq.append(\"job 2\")\nprint(q.popleft())   # job 1，先進來先出去",
+              cppLabel: "C++ — 先看長相",
+              cpp: "#include <queue>\n#include <string>\n\nstd::queue<std::string> q;\nq.push(\"job 1\");\nq.push(\"job 2\");\nq.front();   // \"job 1\"\nq.pop();     // 移除 \"job 1\"",
+              note: "一句話分清 stack 和 queue：stack 是疊盤子（後進先出），queue 是排隊（先進先出）。面試第一題常常就是問這個。",
+              quiz: [
+                {
+                  q: "依序加入 A、B、C，再取出一個，拿出來的是？",
+                  opts: ["C", "B", "A"],
+                  ans: 2,
+                  why: "FIFO：最早加入的 A 先被取出。"
+                },
+                {
+                  q: "Python 裡為什麼用 deque 而不是 list 來做 queue？",
+                  opts: [
+                    "list 的 pop(0) 是 O(n)，deque 的 popleft() 是 O(1)",
+                    "list 不能存字串",
+                    "deque 比較短"
+                  ],
+                  ans: 0,
+                  why: "list 從頭移除要搬動所有元素；deque 兩端操作都是 O(1)。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：queue 與 deque 的差別",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "std::queue 只開放兩端：一端 push、一端 pop，front() 看最前面、back() 看最後面，全部 O(1)。跟 stack 一樣，pop() 不回傳值。",
+                "std::deque（double-ended queue）兩端都能進出，還能用 index，是更彈性的版本；Python 的 deque 概念就來自它。",
+                "Queue 是樹和圖做 BFS（廣度優先搜尋）的核心工具：先把鄰居排進 queue，照順序一層一層處理 — 之後學樹和圖會再遇到。",
+                "需要「永遠先處理最緊急的」而不是先來的？那是 Day 10 的 priority queue，不要用普通 queue 硬做。"
+              ],
+              pyLabel: "PYTHON — 排程模擬",
+              py: "from collections import deque\ntasks = deque([\"A\", \"B\", \"C\"])\nwhile tasks:\n    job = tasks.popleft()\n    print(\"doing\", job)   # A, B, C 照順序",
+              cppLabel: "C++ — 同一個模擬",
+              cpp: "#include <queue>\n#include <string>\n\nstd::queue<std::string> tasks;\ntasks.push(\"A\"); tasks.push(\"B\"); tasks.push(\"C\");\nwhile (!tasks.empty()) {\n    std::string job = tasks.front();\n    tasks.pop();\n    // 處理 job，順序是 A, B, C\n}",
+              note: "寫 queue 迴圈的固定句型：while (!q.empty()) { auto x = q.front(); q.pop(); ... }，先背起來，學 BFS 時直接用。",
+              quiz: [
+                {
+                  q: "std::deque 比 std::queue 多了什麼能力？",
+                  opts: [
+                    "自動排序",
+                    "兩端都能新增/移除，還可以用 index 取值",
+                    "查詢是 O(1)"
+                  ],
+                  ans: 1,
+                  why: "deque 是雙端佇列，兩頭都能操作，也支援隨機存取。"
+                },
+                {
+                  q: "BFS（廣度優先）靠哪個結構維持「一層一層」的順序？",
+                  opts: ["stack", "queue", "hash map"],
+                  ans: 1,
+                  why: "先進先出保證先放入的節點先被處理，自然形成逐層推進。"
+                }
+              ]
+            },
+            {
+              title: "練習日：排隊模擬 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "練習題：模擬印表機。工作依序進來，印表機一次處理最前面一個；中途有新工作進來就排到最後面。",
+                "面試延伸：用兩個 stack 做出一個 queue（經典題）。想法：一個負責進、一個負責出，出的空了就把進的全部倒過去。",
+                "回答時先講順序保證：queue 保證處理順序等於到達順序，這是它存在的理由。"
+              ],
+              pyLabel: "PYTHON — 印表機模擬",
+              py: "from collections import deque\nprinter = deque()\nprinter.append(\"report.pdf\")\nprinter.append(\"photo.png\")\nwhile printer:\n    print(\"printing\", printer.popleft())",
+              cppLabel: "C++ — 兩個 stack 做 queue（概念）",
+              cpp: "#include <stack>\n\nstd::stack<int> inSt, outSt;\n// push: 放進 inSt\n// pop: outSt 空了，就把 inSt 全部倒進 outSt\n//      （倒過去的順序剛好反過來 = 先進先出）\n// 再從 outSt.top() 取值、pop()",
+              note: "「兩個 stack 做 queue」和「兩個 queue 做 stack」是面試最愛的一對題目，核心都是：用倒轉順序來改變進出規則。",
+              quiz: [
+                {
+                  q: "用兩個 stack 模擬 queue，關鍵動作是？",
+                  opts: [
+                    "把 in stack 的元素全部倒進 out stack，順序反轉成先進先出",
+                    "把兩個 stack 排序",
+                    "只使用其中一個 stack"
+                  ],
+                  ans: 0,
+                  why: "倒一次順序反轉，最早進的元素會跑到 out stack 最上面。"
+                },
+                {
+                  q: "哪個需求該用 queue 而不是 stack？",
+                  opts: [
+                    "依到達順序處理客服請求",
+                    "復原上一步操作",
+                    "檢查括號配對"
+                  ],
+                  ans: 0,
+                  why: "公平地照到達順序服務，就是 FIFO 的場景。"
+                },
+                {
+                  q: "Queue 的 push 和 pop 時間複雜度是？",
+                  opts: ["O(n)", "O(log n)", "O(1)"],
+                  ans: 2,
+                  why: "兩端操作都不需要搬動其他元素。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Linked List 連結串列",
+          en: "std::list / 自訂節點",
+          days: [
+            {
+              title: "先懂概念：節點手牽手，不用排整齊",
+              phase: "Day 1 · 概念（和 vector 對比理解）",
+              points: [
+                "Linked list 把資料拆成一個一個節點（node）：每個節點存一個值，和「下一個節點在哪裡」的指標（pointer）。",
+                "節點在記憶體裡可以散落各處，不像 vector 必須連續 — 所以不能用 index 直接跳過去，要從頭一個一個走，找第 k 個是 O(n)。",
+                "換來的好處：只要知道位置，在中間插入或刪除只要改幾個指標，不用搬動其他資料，是 O(1)（但「找到位置」本身通常還是 O(n)）。",
+                "Python 沒有內建 linked list；SQL 的概念對照：一列資料存 next_id，指向下一列，像用欄位串起來的鏈子。"
+              ],
+              pyLabel: "PYTHON — 用 dict 模擬節點",
+              py: "node3 = {\"value\": 30, \"next\": None}\nnode2 = {\"value\": 20, \"next\": node3}\nnode1 = {\"value\": 10, \"next\": node2}\n# 從 node1 出發，順著 next 走：10 -> 20 -> 30",
+              cppLabel: "SQL — 用 next_id 串起來",
+              cpp: "SELECT * FROM chain WHERE id = 1;\n-- 每列有 next_id 欄位，指向下一列的 id\n-- 想拿第 5 個，只能順著 next_id 一步步走",
+              note: "今天只要建立對比表：vector = 隨機取值快、插入慢；linked list = 隨機取值慢、（定位後）插入刪除快。",
+              quiz: [
+                {
+                  q: "Linked list 拿第 50 個元素，為什麼是 O(n)？",
+                  opts: [
+                    "因為要排序",
+                    "因為沒有 index，只能從頭順著指標一個一個走",
+                    "因為記憶體不夠"
+                  ],
+                  ans: 1,
+                  why: "節點散落各處，只能沿著 next 指標逐個前進。"
+                },
+                {
+                  q: "在已定位的節點後面插入新節點，時間是？",
+                  opts: ["O(n)", "O(1)，只需改兩個指標", "O(log n)"],
+                  ans: 1,
+                  why: "不需要搬動其他節點，改指向關係就好。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：struct Node 與 std::list",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "面試寫 linked list，通常是自己定義 struct Node { int val; Node* next; }，再用指標操作 — 這是 C++ 面試的基本功。",
+                "不想自己管指標時，標準函式庫有 std::list（雙向連結串列）：有 insert、erase、push_front、push_back，但不能用 index，只能用 iterator 一步步走。",
+                "操作指標時最容易出錯的三件事：忘了把新節點的 next 指好、先改了指標才發現找不到下一個節點、忘記 delete 造成記憶體洩漏。",
+                "安全做法：要刪除節點前，先用一個變數存住它的 next，再動手改指標。"
+              ],
+              pyLabel: "概念回顧 — 節點長什麼樣",
+              py: "# 節點 = 值 + 指向下一個的箭頭\n# [10 | ->] -> [20 | ->] -> [30 | X]",
+              cppLabel: "C++ — 自訂節點與 std::list",
+              cpp: "struct Node {\n    int val;\n    Node* next;\n};\nNode* head = new Node{10, nullptr};\nhead->next = new Node{20, nullptr};\n// 走訪：for (Node* p = head; p; p = p->next)\n\n#include <list>\nstd::list<int> lst = {1, 2, 3};\nlst.push_front(0);     // 在頭部插入，O(1)\nauto it = lst.begin();\nlst.insert(it, 99);    // 在 iterator 位置插入",
+              note: "面試寫法順序口訣：先接好新節點的 next，再改前一個節點的 next。順序反了，後半段串列就找不回來了。",
+              quiz: [
+                {
+                  q: "插入節點時，正確的指標順序是？",
+                  opts: [
+                    "先改前一個節點的 next，再設定新節點的 next",
+                    "先設定新節點的 next 指向下一個，再改前一個節點的 next 指過來",
+                    "順序沒差"
+                  ],
+                  ans: 1,
+                  why: "先改前面的 next，後半段的位址就遺失了；要先把新節點接好。"
+                },
+                {
+                  q: "std::list 不能做什麼？",
+                  opts: ["在頭部插入", "用 index 隨機取值，例如 lst[5]", "刪除元素"],
+                  ans: 1,
+                  why: "std::list 沒有 operator[]，只能用 iterator 逐個移動。"
+                }
+              ]
+            },
+            {
+              title: "練習日：vector vs linked list 選型 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "面試最愛問：「vector 和 linked list 怎麼選？」先反問使用情境：需要隨機取值嗎？插入位置固定在頭尾還是中間？",
+                "現實提醒：實務上 vector 因為記憶體連續、對 CPU 快取友善，就算理論上插入是 O(n)，中小規模常常還是比 linked list 快 — 這樣回答會讓面試官眼睛一亮。",
+                "經典題：反轉 linked list。用三個指標（prev、cur、next）一路把箭頭掉頭，是面試必練題。"
+              ],
+              pyLabel: "PYTHON — 反轉概念（用 list 示意）",
+              py: "# 想法：走訪時，把每個節點的 next 改指回前一個\n# prev=None, cur=head\n# 每步先存 nxt = cur.next，再把 cur.next = prev",
+              cppLabel: "C++ — 反轉 linked list",
+              cpp: "Node* reverse(Node* head) {\n    Node* prev = nullptr;\n    Node* cur = head;\n    while (cur) {\n        Node* nxt = cur->next;  // 先存下一個\n        cur->next = prev;       // 箭頭掉頭\n        prev = cur;             // 往前進\n        cur = nxt;\n    }\n    return prev;   // 新的頭\n}",
+              note: "反轉題的三個指標缺一不可：沒有 nxt，你改完 next 就找不到剩下的串列了。",
+              quiz: [
+                {
+                  q: "哪個情境選 vector 比 linked list 好？",
+                  opts: [
+                    "常常要用 index 隨機讀取，而且很少在中間插入",
+                    "完全不知道資料量",
+                    "需要在中間頻繁插入，且從不隨機讀取"
+                  ],
+                  ans: 0,
+                  why: "隨機讀取是 vector 的主場，linked list 要 O(n) 才能定位。"
+                },
+                {
+                  q: "反轉 linked list 時，為什麼要先存 next？",
+                  opts: [
+                    "因為編譯器要求",
+                    "因為把 cur->next 改掉之後，就找不到下一個節點了",
+                    "為了排序"
+                  ],
+                  ans: 1,
+                  why: "指標一旦覆蓋，原本的路就斷了，必須先把下一步存起來。"
+                },
+                {
+                  q: "「linked list 中間插入是 O(1)」這句話少了什麼前提？",
+                  opts: [
+                    "要先花時間找到插入位置，通常是 O(n)",
+                    "要先排序",
+                    "要用 hash"
+                  ],
+                  ans: 0,
+                  why: "改指標本身是 O(1)，但定位往往才是成本所在。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Tree 樹",
+          en: "struct Node + 遞迴",
+          days: [
+            {
+              title: "先懂概念：有階層的結構",
+              phase: "Day 1 · 概念（用資料夾和 SQL 理解）",
+              points: [
+                "Tree 表達的是階層關係：最上面是 root（根），每個節點可以有子節點，沒有子節點的叫 leaf（葉）。",
+                "生活例子：電腦的資料夾、公司組織圖、HTML 的標籤結構，全都是樹。",
+                "SQL 對照超實用：員工表裡放 manager_id（主管的 id），一列指向它的上一層 — 這種存法叫 adjacency list，是面試和工作中最常見的樹的存法。"
+              ],
+              pyLabel: "PYTHON — 用巢狀 dict 表示樹",
+              py: "tree = {\n    \"name\": \"CEO\",\n    \"children\": [\n        {\"name\": \"CTO\", \"children\": []},\n        {\"name\": \"CFO\", \"children\": []},\n    ],\n}",
+              cppLabel: "SQL — adjacency list 存法",
+              cpp: "SELECT * FROM employees;\n-- id | name | manager_id\n-- 1  | CEO  | NULL      <- root 的上一層是 NULL\n-- 2  | CTO  | 1",
+              note: "先分清三個詞：root 是起點、leaf 是末端、depth（深度）是從 root 數下來的層數。後面 BST 和 heap 都是樹的特化版本。",
+              quiz: [
+                {
+                  q: "Tree 裡「leaf」指的是？",
+                  opts: ["最上面的節點", "沒有子節點的節點", "最大的節點"],
+                  ans: 1,
+                  why: "Leaf 是末端節點，沒有任何 children。"
+                },
+                {
+                  q: "SQL 用一張表存樹狀階層，最常見的欄位設計是？",
+                  opts: [
+                    "每列存 parent_id（上一層的 id）",
+                    "每列存全部子孫的 id",
+                    "用一個 VARCHAR 存整棵樹"
+                  ],
+                  ans: 0,
+                  why: "Adjacency list：每列只記自己的上一層，就能重建整棵樹。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：樹的走訪 DFS 與 BFS",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "走訪（traversal）有兩大流派：DFS 深度優先 — 一條路走到底再回頭，用遞迴或 stack；BFS 廣度優先 — 一層一層來，用 queue（還記得 Day 6 的 queue 嗎？）。",
+                "遞迴寫 DFS 很自然：處理自己，再對每個 child 遞迴。遞迴的背後其實就是系統的 call stack。",
+                "二元樹（每個節點最多兩個孩子）有三種 DFS 順序：preorder（中左右）、inorder（左中右）、postorder（左右中），Day 9 會用到 inorder。",
+                "寫遞迴一定要有 base case：節點是 nullptr 就直接 return。"
+              ],
+              pyLabel: "PYTHON — 遞迴走訪",
+              py: "def dfs(node):\n    if node is None:\n        return\n    print(node[\"name\"])\n    for child in node[\"children\"]:\n        dfs(child)",
+              cppLabel: "C++ — Node 定義與 DFS",
+              cpp: "#include <vector>\n\nstruct Node {\n    int val;\n    std::vector<Node*> children;\n};\n\nvoid dfs(Node* node) {\n    if (node == nullptr) return;   // base case\n    // 處理 node->val\n    for (Node* child : node->children) {\n        dfs(child);\n    }\n}",
+              note: "DFS = 遞迴或 stack，BFS = queue。把這組對應記熟，樹和圖的走訪題就通了一大半。",
+              quiz: [
+                {
+                  q: "BFS 走訪樹的時候，要用哪個結構排隊？",
+                  opts: ["stack", "queue", "hash map"],
+                  ans: 1,
+                  why: "FIFO 讓同一層的節點先被處理完，才輪到下一層。"
+                },
+                {
+                  q: "寫遞迴走訪時，最重要的安全裝置是？",
+                  opts: [
+                    "全域變數",
+                    "base case：遇到 nullptr 就 return",
+                    "先排序"
+                  ],
+                  ans: 1,
+                  why: "沒有 base case，遞迴會無限往下呼叫直到爆掉。"
+                }
+              ]
+            },
+            {
+              title: "練習日：走訪順序 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "練習方法：拿一棵小樹，先用手在紙上（或筆記區）走一遍 DFS 和 BFS 的順序，再對答案，比直接看程式有效。",
+                "面試常考：算樹的高度、算 leaf 數量、印出每一層的節點（level order，就是 BFS）。",
+                "算高度的遞迴想法：一個節點的高度 = 1 + 它所有子樹高度的最大值；leaf 的高度是 1（或依題目定義 0，先跟面試官確認定義）。"
+              ],
+              pyLabel: "PYTHON — 算節點總數",
+              py: "def count(node):\n    if node is None:\n        return 0\n    total = 1\n    for child in node[\"children\"]:\n        total += count(child)\n    return total",
+              cppLabel: "C++ — 算高度",
+              cpp: "int height(Node* node) {\n    if (node == nullptr) return 0;\n    int best = 0;\n    for (Node* child : node->children) {\n        int h = height(child);\n        if (h > best) best = h;\n    }\n    return best + 1;\n}",
+              note: "樹的遞迴模板：先處理 base case，再把子問題的答案組合起來。今天這兩個函式就是模板本身，背下來很值得。",
+              quiz: [
+                {
+                  q: "一棵樹：root 有兩個孩子，各自都沒有孩子。DFS 和 BFS 的第一個節點都是？",
+                  opts: ["左邊的孩子", "root 本人", "右邊的孩子"],
+                  ans: 1,
+                  why: "兩種走訪都從 root 開始，差別在之後的順序。"
+                },
+                {
+                  q: "算樹高時，leaf 節點的子樹高度貢獻是？",
+                  opts: [
+                    "它的孩子都回傳 0，所以 leaf 高度 = 0 + 1",
+                    "無限大",
+                    "等於整棵樹的節點數"
+                  ],
+                  ans: 0,
+                  why: "沒有孩子時 best 保持 0，return 0 + 1 = 1。"
+                },
+                {
+                  q: "「印出每一層的節點」該用哪種走訪？",
+                  opts: ["DFS 遞迴", "BFS（用 queue）", "隨便走都一樣"],
+                  ans: 1,
+                  why: "Level order 本來就是 BFS 的定義：一層處理完再下一層。"
+                }
+              ]
+            }
+          ]
+        }
+      );
+
+      TOPICS.push(
+        {
+          zh: "Binary Search Tree 二元搜尋樹",
+          en: "BST / std::map 原理",
+          days: [
+            {
+              title: "先懂概念：左小右大的二元樹",
+              phase: "Day 1 · 概念（用二分搜尋理解）",
+              points: [
+                "BST 的規則只有一條：每個節點，左子樹的所有值都比它小，右子樹的所有值都比它大。",
+                "因為這個規則，搜尋時每比較一次就排除一半 — 跟在排序好的陣列裡做二分搜尋（binary search）是同一個想法，平均 O(log n)。",
+                "Python 對照：bisect 模組在排序好的 list 上找位置，就是二分搜尋；BST 是把這個想法做成樹的形狀，讓插入不用搬動元素。",
+                "警告：BST 如果插入的順序剛好由小到大，樹會歪成一條線（退化成 linked list），搜尋變回 O(n)。所以實務上要用會自動平衡的版本。"
+              ],
+              pyLabel: "PYTHON — 二分搜尋的想法",
+              py: "import bisect\nnums = [1, 3, 5, 7, 9]\nprint(bisect.bisect_left(nums, 5))  # 2\n# 每次比較排除一半，就是 BST 搜尋的核心",
+              cppLabel: "BST 規則圖",
+              cpp: "        8\n       / \\\n      3   10\n     / \\    \\\n    1   6    14\n-- 找 6：8 太大往左，3 太小往右，6 找到\n-- 每一步都排除一半的樹",
+              note: "BST 的價值：搜尋、插入、刪除平均都是 O(log n)，而且 inorder 走訪會得到排序好的結果（下一課驗證）。",
+              quiz: [
+                {
+                  q: "BST 的核心規則是？",
+                  opts: [
+                    "左子樹都比節點大，右子樹都比節點小",
+                    "左子樹都比節點小，右子樹都比節點大",
+                    "孩子一定要比父母大"
+                  ],
+                  ans: 1,
+                  why: "左小右大，搜尋才能靠比較決定往哪邊走。"
+                },
+                {
+                  q: "BST 退化成一條直線時，搜尋變成？",
+                  opts: ["O(1)", "O(log n)", "O(n)"],
+                  ans: 2,
+                  why: "沒有分支就等於 linked list，只能一個一個找。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：std::map 就是平衡好的 BST",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "好消息：你不用自己寫平衡 BST。std::map 和 std::set 的背後就是紅黑樹（red-black tree），一種會自動保持平衡的 BST，所以操作保證 O(log n)。",
+                "整理你學過的 map 家族：unordered_map 平均 O(1) 但無序；std::map 是 O(log n) 但 key 永遠排序好。",
+                "因為 key 有序，std::map 還能做 lower_bound：找第一個 >= 某值的 key，這是 unordered_map 做不到的。",
+                "自己寫 BST 的 insert / search 遞迴版本仍然是面試基本功，寫法跟走訪樹一樣：比大小、決定往左或往右、nullptr 就是落點。"
+              ],
+              pyLabel: "PYTHON — 對照記憶",
+              py: "# Python 沒有內建平衡 BST\n# 概念對照：sortedcontainers 套件、或排序 + bisect",
+              cppLabel: "C++ — std::map 的有序能力",
+              cpp: "#include <map>\n#include <string>\n\nstd::map<std::string, int> scores;\nscores[\"Ben\"] = 80;\nscores[\"Amy\"] = 95;\nscores[\"Coco\"] = 70;\n// 遍歷順序自動是 Amy, Ben, Coco（照 key 排序）\nauto it = scores.lower_bound(\"B\");\n// it 指向 Ben：第一個 key >= \"B\" 的",
+              note: "選 map 口訣：只要速度、不管順序 → unordered_map；需要排序或找最接近的值 → std::map，多付一點 O(log n) 很值得。",
+              quiz: [
+                {
+                  q: "std::map 的每個操作保證的時間是？",
+                  opts: ["平均 O(1)", "O(log n)，因為背後是平衡 BST", "O(n)"],
+                  ans: 1,
+                  why: "紅黑樹保持平衡，樹高維持在 O(log n)。"
+                },
+                {
+                  q: "哪個功能只有 std::map（有序）做得到？",
+                  opts: [
+                    "用 key 查 value",
+                    "lower_bound：找第一個 >= 目標的 key",
+                    "刪除一個 key"
+                  ],
+                  ans: 1,
+                  why: "範圍和最接近查詢需要順序，hash 結構沒有順序可言。"
+                }
+              ]
+            },
+            {
+              title: "練習日：驗證 BST + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "經典題：判斷一棵二元樹是不是合法的 BST。陷阱：只比每個節點和它的左右孩子是不夠的，還要管祖先傳下來的上下界。",
+                "正確想法：每個節點都有一個允許範圍 (low, high)，往左走 high 變成節點值，往右走 low 變成節點值。",
+                "另一個必考點：BST 做 inorder 走訪（左→中→右）會得到由小到大的序列 — 可以用來驗證，也可以把 BST 攤平成排序陣列。"
+              ],
+              pyLabel: "PYTHON — 帶範圍驗證",
+              py: "def is_bst(node, low=float('-inf'), high=float('inf')):\n    if node is None:\n        return True\n    if not (low < node.val < high):\n        return False\n    return (is_bst(node.left, low, node.val)\n            and is_bst(node.right, node.val, high))",
+              cppLabel: "C++ — 同一題",
+              cpp: "struct TNode {\n    int val;\n    TNode* left;\n    TNode* right;\n};\n\nbool isBST(TNode* node, long low, long high) {\n    if (node == nullptr) return true;\n    if (node->val <= low || node->val >= high)\n        return false;\n    return isBST(node->left, low, node->val)\n        && isBST(node->right, node->val, high);\n}",
+              note: "反例記一個：根是 10，右孩子是 15，15 的左孩子是 6。6 比 15 小沒問題，但它在 10 的右子樹裡卻比 10 小 — 不合法。只比父子就會漏掉這種情況。",
+              quiz: [
+                {
+                  q: "驗證 BST 時，只比較每個節點與左右孩子，為什麼不夠？",
+                  opts: [
+                    "因為還要檢查節點有沒有重複",
+                    "因為節點還必須符合所有祖先給的上下界",
+                    "因為要先算樹高"
+                  ],
+                  ans: 1,
+                  why: "右子樹裡的每個值都必須大於根，不只是大於自己的父母。"
+                },
+                {
+                  q: "BST 的 inorder 走訪結果是？",
+                  opts: ["由大到小", "由小到大", "照插入順序"],
+                  ans: 1,
+                  why: "左（小）→中→右（大），正好把值由小到大排出來。"
+                },
+                {
+                  q: "在 BST 裡找最大值，要往哪走？",
+                  opts: ["一直往左", "一直往右", "要全部找過"],
+                  ans: 1,
+                  why: "越往右越大，最右下角就是最大值，O(log n) 平均。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Heap 堆積 / 優先佇列",
+          en: "std::priority_queue",
+          days: [
+            {
+              title: "先懂概念：永遠先拿最重要的一個",
+              phase: "Day 1 · 概念（用 Python heapq 理解）",
+              points: [
+                "Heap 是一種特殊的樹，規則是：父母永遠比孩子大（max-heap）或永遠比孩子小（min-heap）。所以最重要的那個永遠在最上面。",
+                "它回答的問題是：「下一個最優先的是誰？」例如急診檢傷、作業系統排程、永遠先處理最緊急的任務。",
+                "Python 的 heapq 是 min-heap：heappush 放進去、heappop 拿出最小的，拿最大值是 O(1) 看頂端、取出是 O(log n)。"
+              ],
+              pyLabel: "PYTHON — heapq",
+              py: "import heapq\ntasks = []\nheapq.heappush(tasks, (2, \"email\"))\nheapq.heappush(tasks, (1, \"urgent\"))\nprint(heapq.heappop(tasks))  # (1, 'urgent') 先出來",
+              cppLabel: "C++ — 先看長相",
+              cpp: "#include <queue>\n\nstd::priority_queue<int> pq;  // 預設 max-heap\npq.push(3); pq.push(9); pq.push(5);\npq.top();   // 9，最大的在上面\npq.pop();   // 取出 9",
+              note: "Heap 不是完全排序：它只保證頂端是極值，內部其他元素只有「父母比孩子大/小」的局部秩序。只需要反覆拿極值時，它比每次排序便宜得多。",
+              quiz: [
+                {
+                  q: "Max-heap 保證的是？",
+                  opts: [
+                    "所有元素完全排序好",
+                    "最大值在頂端，每個父母都 >= 它的孩子",
+                    "最小值在頂端"
+                  ],
+                  ans: 1,
+                  why: "Heap 只維持父子關係的局部秩序，不做完整排序。"
+                },
+                {
+                  q: "Python heapq 預設是哪種 heap？",
+                  opts: ["max-heap", "min-heap", "每次不一樣"],
+                  ans: 1,
+                  why: "heapq 是 min-heap，heappop 永遠拿最小的。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：priority_queue 與 min-heap 寫法",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "std::priority_queue 預設是 max-heap：top() 是最大值。跟 stack / queue 一樣，pop() 不回傳值，先 top() 再 pop()。",
+                "要 min-heap 要多寫一個參數：priority_queue<int, vector<int>, greater<int>>，這行很常考、也很容易忘，先抄進筆記。",
+                "複雜度：push 和 pop 是 O(log n)（元素要沿著樹往上/往下調整位置），top 是 O(1)。",
+                "常見組合：存 pair 或自訂 struct 並定義比較方式，來表示「先比緊急程度，再比時間」這種多層優先順序。"
+              ],
+              pyLabel: "PYTHON — 對照",
+              py: "# Python 要 max-heap 的小技巧：存負數\nimport heapq\nh = []\nheapq.heappush(h, -9)\nbiggest = -heapq.heappop(h)  # 9",
+              cppLabel: "C++ — max 與 min",
+              cpp: "#include <queue>\n#include <vector>\n#include <functional>\n\nstd::priority_queue<int> maxPq;  // 大的先出\nmaxPq.push(3); maxPq.push(9);\nmaxPq.top();   // 9\n\nstd::priority_queue<int, std::vector<int>,\n                     std::greater<int>> minPq;\nminPq.push(3); minPq.push(9);\nminPq.top();   // 3",
+              note: "看到題目出現「最大/最小的 K 個」「隨時要拿目前的極值」「合併多個排序好的清單」，腦中第一個候選就是 heap。",
+              quiz: [
+                {
+                  q: "std::priority_queue 預設 top() 是？",
+                  opts: ["最小值", "最大值", "最早放進去的"],
+                  ans: 1,
+                  why: "C++ 預設是 max-heap；要 min-heap 需加 greater<int>。"
+                },
+                {
+                  q: "priority_queue 的 push 時間是？",
+                  opts: ["O(1)", "O(log n)", "O(n)"],
+                  ans: 1,
+                  why: "新元素要沿著樹往上浮到正確位置，路徑長是樹高 O(log n)。"
+                }
+              ]
+            },
+            {
+              title: "練習日：Top K 問題 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "Heap 的招牌面試題：Top K — 從一大堆數字裡找最大的 K 個。",
+                "聰明做法：維持一個只有 K 個位置的 min-heap，新數字比頂端（K 個裡最小的）大才換進去。最後 heap 裡就是最大的 K 個，時間 O(n log K)，比全部排序的 O(n log n) 快。",
+                "另一招牌題：第 K 大元素 — 同一個 heap 技巧，答案就是 heap 的頂端。"
+              ],
+              pyLabel: "PYTHON — Top K",
+              py: "import heapq\ndef top_k(nums, k):\n    h = []\n    for x in nums:\n        heapq.heappush(h, x)\n        if len(h) > k:\n            heapq.heappop(h)   # 把最小的踢掉\n    return h   # 裡面就是最大的 k 個",
+              cppLabel: "C++ — 同一題",
+              cpp: "#include <queue>\n#include <vector>\n#include <functional>\n\nstd::priority_queue<int, std::vector<int>,\n                     std::greater<int>> h;  // min-heap\n// for (int x : nums) {\n//     h.push(x);\n//     if ((int)h.size() > k) h.pop();\n// }\n// h.top() 就是第 k 大",
+              note: "口訣：找最大的 K 個 → 用 min-heap 守門；找最小的 K 個 → 用 max-heap 守門。方向相反，面試時講反了會很明顯，務必想清楚再寫。",
+              quiz: [
+                {
+                  q: "找最大的 K 個，為什麼用 min-heap 而不是 max-heap？",
+                  opts: [
+                    "min-heap 的頂端是目前 K 個裡最小的，正好是「守門員」，比它小的進不來",
+                    "min-heap 比較快",
+                    "max-heap 不能存數字"
+                  ],
+                  ans: 0,
+                  why: "守門員要跟新數字比較的，正是目前入選者裡最弱的那個。"
+                },
+                {
+                  q: "Top K（heap 法）的時間複雜度是？",
+                  opts: ["O(n log K)", "O(n²)", "O(K log n) 不一定"],
+                  ans: 0,
+                  why: "每個元素最多做一次 O(log K) 的 heap 操作，共 n 個。"
+                },
+                {
+                  q: "哪個需求最適合 heap？",
+                  opts: [
+                    "用名字查一筆資料",
+                    "急診室永遠先處理最危急的病人",
+                    "照加入順序印出資料"
+                  ],
+                  ans: 1,
+                  why: "優先順序會動態變化、要反覆取極值，就是 heap 的主場。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "Graph 圖",
+          en: "鄰接串列 + BFS / DFS",
+          days: [
+            {
+              title: "先懂概念：點和邊，表達「誰和誰有關係」",
+              phase: "Day 1 · 概念（用地圖和 SQL 理解）",
+              points: [
+                "Graph 由 vertex（點）和 edge（邊）組成，專門表達「關係」：城市之間的道路、朋友關係、網頁之間的連結。",
+                "Tree 其實是 graph 的特例（沒有環、每個點只有一個上一層）。Graph 可以有環，也可以不連通。",
+                "邊可以有方向（directed，如追蹤關係）和權重（weighted，如距離、時間）— 回答面試題前，先確認這兩件事。",
+                "SQL 對照：追蹤關係表就是一張邊的表：follower_id、followee_id，一列就是一條邊。"
+              ],
+              pyLabel: "PYTHON — 用 dict 存圖",
+              py: "graph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\", \"D\"],\n    \"C\": [\"A\"],\n    \"D\": [\"B\"],\n}\n# A 的鄰居是 B 和 C，這種存法叫鄰接串列",
+              cppLabel: "SQL — 邊的表",
+              cpp: "SELECT followee_id FROM follows\nWHERE follower_id = 7;\n-- 查「7 號用戶追蹤了誰」= 查一個點的所有鄰居",
+              note: "今天的關鍵字：vertex、edge、directed、weighted、cycle。看到「關係、網絡、路徑」類的問題，就知道是 graph 的場子。",
+              quiz: [
+                {
+                  q: "Tree 和 graph 的關係是？",
+                  opts: [
+                    "完全不同的東西",
+                    "Tree 是沒有環的特殊 graph",
+                    "Graph 是 tree 的特例"
+                  ],
+                  ans: 1,
+                  why: "Tree 滿足 graph 的定義，再加上無環與階層限制。"
+                },
+                {
+                  q: "「A 追蹤 B，但 B 沒有追蹤 A」這條邊是？",
+                  opts: ["有方向的邊（directed）", "有權重的邊", "不是邊"],
+                  ans: 0,
+                  why: "關係不對等，就是 directed edge。"
+                }
+              ]
+            },
+            {
+              title: "C++ 細節：鄰接串列與 BFS / DFS",
+              phase: "Day 2 · C++ 細節",
+              points: [
+                "最常用的存法是鄰接串列（adjacency list）：vector<vector<int>> graph(n)，graph[u] 裝 u 的所有鄰居。省空間、查鄰居快。",
+                "走訪和樹一樣分兩派：BFS 用 queue 一層層擴散，可以算「最短步數」；DFS 用遞迴或 stack 一條路走到底。",
+                "Graph 走訪一定要有 visited 集合（用 unordered_set 或 vector<bool>），不然遇到環會無限繞圈 — 這是 graph 和 tree 走訪最大的差別。",
+                "BFS 模板：把起點放進 queue 並標記 visited；每次拿出一個點，處理它，再把沒拜訪過的鄰居放進 queue。"
+              ],
+              pyLabel: "PYTHON — BFS",
+              py: "from collections import deque\ndef bfs(graph, start):\n    seen = {start}\n    q = deque([start])\n    while q:\n        u = q.popleft()\n        for v in graph[u]:\n            if v not in seen:\n                seen.add(v)\n                q.append(v)",
+              cppLabel: "C++ — 鄰接串列 + BFS",
+              cpp: "#include <vector>\n#include <queue>\n\nint n = 4;\nstd::vector<std::vector<int>> g(n);\ng[0] = {1, 2}; g[1] = {0, 3};\ng[2] = {0};    g[3] = {1};\n\nstd::vector<bool> visited(n, false);\nstd::queue<int> q;\nq.push(0); visited[0] = true;\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    for (int v : g[u]) {\n        if (!visited[v]) {\n            visited[v] = true;\n            q.push(v);\n        }\n    }\n}",
+              note: "細節決定成敗：鄰居要在「放進 queue 的當下」就標記 visited，而不是拿出來時才標，不然同一個點會被重複排隊。",
+              quiz: [
+                {
+                  q: "Graph 走訪為什麼必須有 visited？",
+                  opts: [
+                    "為了排序",
+                    "因為 graph 有環，不標記會無限繞圈",
+                    "為了省記憶體"
+                  ],
+                  ans: 1,
+                  why: "樹沒有環所以不用；graph 有環，走過的點必須記下來。"
+                },
+                {
+                  q: "在無權重圖裡找「最少經過幾條邊」的路徑，該用？",
+                  opts: ["DFS", "BFS", "隨便一種"],
+                  ans: 1,
+                  why: "BFS 一層一層擴散，第一次到達終點時的層數就是最短步數。"
+                }
+              ]
+            },
+            {
+              title: "練習日：圖的走訪 + 面試題",
+              phase: "Day 3 · 練習與面試",
+              points: [
+                "練習題：算一張圖有幾個連通塊（connected components）。做法：對每個還沒 visited 的點啟動一次 BFS/DFS，啟動幾次就是幾塊 — 像數一群島嶼有幾座島。",
+                "面試開場先問三件事：有方向嗎？有權重嗎？圖有多大？這三個答案決定存法和演算法，問了就顯得專業。",
+                "進階地圖先知道就好：最短路徑有權重時用 Dijkstra（會用到 priority queue！），之後有興趣再深入。"
+              ],
+              pyLabel: "PYTHON — 數連通塊",
+              py: "def count_islands(graph):\n    seen = set()\n    count = 0\n    for node in graph:\n        if node not in seen:\n            count += 1\n            stack = [node]\n            while stack:\n                u = stack.pop()\n                if u in seen: continue\n                seen.add(u)\n                stack.extend(graph[u])\n    return count",
+              cppLabel: "C++ — 回答框架",
+              cpp: "// 面試回答順序：\n// 1. 確認 directed / weighted / 規模\n// 2. 選存法：鄰接串列（多數情況）\n// 3. 選走訪：最短步數 -> BFS；連通性 -> 任一\n// 4. 記得 visited，報複雜度 O(V + E)",
+              note: "圖走訪的複雜度是 O(V + E)：每個點處理一次、每條邊檢查一次。V 是點數、E 是邊數，這組符號面試時要講清楚。",
+              quiz: [
+                {
+                  q: "數連通塊的做法是？",
+                  opts: [
+                    "把所有邊排序",
+                    "每遇到一個還沒拜訪的點就啟動一次走訪，啟動次數就是答案",
+                    "算每個點的鄰居數"
+                  ],
+                  ans: 1,
+                  why: "一次走訪正好走完一整塊連通區域。"
+                },
+                {
+                  q: "Graph BFS 的時間複雜度是？",
+                  opts: ["O(V × E)", "O(V + E)", "O(log V)"],
+                  ans: 1,
+                  why: "每個點進 queue 一次，每條邊最多檢查兩次。"
+                },
+                {
+                  q: "有權重（距離）的最短路徑，之後要學的演算法是？",
+                  opts: ["Dijkstra（搭配 priority queue）", "Bubble sort", "二分搜尋"],
+                  ans: 0,
+                  why: "Dijkstra 用 heap 每次取出目前距離最近的點，是 heap 的經典應用。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          zh: "選對結構 + 總複習",
+          en: "Choosing + Review",
+          days: [
+            {
+              title: "決策流程：先問需求，再選結構",
+              phase: "Day 1 · 總整理（概念）",
+              points: [
+                "選結構不靠背，靠問四個問題：(1) 需要順序嗎？(2) 用什麼查資料 — index、key、還是只要極值？(3) 在哪裡新增刪除 — 尾端、中間、還是兩端？(4) 需要排序嗎？",
+                "對照表：照位置取值 → vector；用 key 查 → unordered_map；去重複/查存在 → set；後進先出 → stack；先進先出 → queue；階層 → tree；關係網絡 → graph；反覆拿極值 → heap；要有序的 key → std::map / std::set。",
+                "SQL 腦也可以這樣想：需要索引查主鍵 = hash map；需要 ORDER BY 的範圍查詢 = 有序結構（map/set）；需要 DISTINCT = set。"
+              ],
+              pyLabel: "需求 → 結構 速查",
+              py: "# 依位置存取      -> list        / vector\n# 用 key 查        -> dict        / unordered_map\n# 去重複           -> set         / unordered_set\n# 後進先出         -> list        / stack\n# 先進先出         -> deque       / queue\n# 反覆拿最大/最小  -> heapq       / priority_queue",
+              cppLabel: "複雜度速查",
+              cpp: "// vector 取值 O(1)，中間插入 O(n)\n// unordered_map 增查刪 平均 O(1)\n// map / set 增查刪 O(log n)，且有序\n// stack / queue 兩端操作 O(1)\n// priority_queue push/pop O(log n)，top O(1)\n// graph 走訪 O(V + E)",
+              note: "今天的作業：把這張對照表抄進筆記區（在任何一天的筆記都可以），之後每天的 3 點複習先看它 30 秒。",
+              quiz: [
+                {
+                  q: "需求：「即時顯示目前最貴的商品，新商品一直進來」選？",
+                  opts: ["queue", "priority_queue（max-heap）", "linked list"],
+                  ans: 1,
+                  why: "要反覆取得極值又持續新增，heap 的 top 永遠是答案。"
+                },
+                {
+                  q: "需求：「用會員編號查會員資料，要非常快」選？",
+                  opts: ["vector 慢慢找", "unordered_map", "stack"],
+                  ans: 1,
+                  why: "Key 查 value 且要快，就是 hash map 的定義。"
+                }
+              ]
+            },
+            {
+              title: "面試答題框架 + STL 總整理",
+              phase: "Day 2 · C++ 面試實戰",
+              points: [
+                "答題五步：(1) 先澄清需求和邊界（資料量多大？有重複嗎？）(2) 先講暴力法和它的複雜度 (3) 說明你選的結構和理由 (4) 寫程式 (5) 自己測：空輸入、一個元素、重複值。",
+                "講複雜度時，時間和空間都要報，而且要說是平均還是最壞 — hash map 就是最好的例子：平均 O(1)、最壞 O(n)。",
+                "STL 收尾清單：vector、string、unordered_map、map、set、unordered_set、stack、queue、deque、priority_queue、list — 你已經全部學過了，剩下的就是熟練度。"
+              ],
+              pyLabel: "答題腳本（背起來）",
+              py: "# 「我先確認一下：輸入可能有重複嗎？規模大概多大？」\n# 「暴力法是 O(n^2)，瓶頸在重複查詢。」\n# 「我改用 hash map 把查詢降到 O(1)，整體 O(n)，\n#   代價是 O(n) 的額外空間。」",
+              cppLabel: "C++ — include 速查",
+              cpp: "#include <vector>\n#include <string>\n#include <unordered_map>\n#include <map>\n#include <set>\n#include <unordered_set>\n#include <stack>\n#include <queue>      // queue 和 priority_queue 都在這\n#include <deque>\n#include <list>",
+              note: "面試官評分的不只是答案對不對，還有你怎麼想。把思考講出聲（think aloud），比默默寫出正解更重要。",
+              quiz: [
+                {
+                  q: "拿到面試題的第一步應該是？",
+                  opts: [
+                    "立刻開始寫程式",
+                    "先澄清需求、限制和邊界情況",
+                    "先把所有 include 寫好"
+                  ],
+                  ans: 1,
+                  why: "題目條件會改變最佳解法，先確認再動手是專業習慣。"
+                },
+                {
+                  q: "報告 hash map 複雜度時，完整的說法是？",
+                  opts: [
+                    "就是 O(1)",
+                    "平均 O(1)，最壞（大量碰撞）O(n)",
+                    "O(log n)"
+                  ],
+                  ans: 1,
+                  why: "分清平均與最壞，是面試官判斷深度的關鍵點之一。"
+                }
+              ]
+            },
+            {
+              title: "結業綜合測驗 + 之後的路",
+              phase: "Day 3 · 綜合測驗",
+              points: [
+                "今天是第 36 天：先做完下面的綜合測驗，再回頭看課表，把還沒打勾的日子補完。",
+                "之後的進修路線：先把這 12 個主題的 Day 3 題目重做一次（間隔複習比一次學完更有效）；再往進階走：Dijkstra 最短路徑、Trie 字串樹、並查集（Union-Find）。",
+                "刷題節奏建議：每天 1 題 easy/medium，寫之前先在筆記寫下「這題的瓶頸操作是什麼、該用哪個結構」，再動手。"
+              ],
+              pyLabel: "畢業檢查清單",
+              py: "# [ ] 我能說出每個結構的增查刪複雜度\n# [ ] 我能把 list/dict/set 翻成 C++ STL\n# [ ] 我寫過括號配對、數字頻率、Top K\n# [ ] 我能先講想法、再寫面試程式",
+              cppLabel: "你的第一個進階目標",
+              cpp: "// 把這門課的五道招牌題各重寫一次（不看答案）：\n// 1. 括號配對 (stack)\n// 2. 數字頻率 (unordered_map)\n// 3. 檢查重複 (unordered_set)\n// 4. Top K (priority_queue)\n// 5. BFS 走訪 (queue + 鄰接串列)",
+              note: "完成今天，就完成了 36 天的完整地圖。之後的每天複習，只要打開課表挑一天重做，就是最好的維持方式。",
+              quiz: [
+                {
+                  q: "綜合題：「即時通訊軟體要顯示未讀訊息數，用對話 id 查」選？",
+                  opts: ["unordered_map<id, count>", "stack", "linked list"],
+                  ans: 0,
+                  why: "用 key 快速查和更新數值，hash map 的主場。"
+                },
+                {
+                  q: "綜合題：「電梯要先服務最早按的樓層請求」選？",
+                  opts: ["stack", "queue", "BST"],
+                  ans: 1,
+                  why: "照到達順序服務 = FIFO。"
+                },
+                {
+                  q: "綜合題：「排行榜要隨時取出分數最高的玩家」選？",
+                  opts: ["priority_queue", "queue", "vector 每次排序"],
+                  ans: 0,
+                  why: "反覆取極值用 heap；每次重新排序是 O(n log n)，太浪費。"
+                },
+                {
+                  q: "綜合題：「好友推薦：找朋友的朋友」選？",
+                  opts: ["graph + BFS/DFS 走訪", "heap", "string 處理"],
+                  ans: 0,
+                  why: "關係網絡就是 graph，朋友的朋友是走訪兩層的鄰居。"
+                },
+                {
+                  q: "綜合題：「輸入法要即時判斷一個單字查過沒有，且不能重複存」選？",
+                  opts: ["unordered_set", "queue", "stack"],
+                  ans: 0,
+                  why: "只存 key、不重複、快速查存在 — set 的三個特徵全中。"
+                }
+              ]
+            }
+          ]
+        }
+      );
+
+      /* ---------- 日期與課程進度 ---------- */
+      var START = new Date(2026, 11, 11); /* 2026-12-11（五）開課 */
+      var TOTAL_DAYS = 36;
+      var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+      function dayDate(idx) {
+        var d = new Date(START.getTime());
+        d.setDate(d.getDate() + idx);
+        return d;
+      }
+      function fmtDate(d) {
+        return (d.getMonth() + 1) + "/" + d.getDate() +
+          "（" + WEEKDAYS[d.getDay()] + "）";
+      }
+      function todayIndex() {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var start = new Date(START.getFullYear(), START.getMonth(), START.getDate());
+        var diff = Math.round((today - start) / 86400000);
+        if (diff < 0) return -1;              /* 還沒開課 */
+        if (diff >= TOTAL_DAYS) return TOTAL_DAYS; /* 課程已結束 */
+        return diff;
+      }
+      function dayInfo(idx) {
+        var topicIdx = Math.floor(idx / 3);
+        var dayIdx = idx % 3;
+        return { topic: TOPICS[topicIdx], day: TOPICS[topicIdx].days[dayIdx],
+                 topicIdx: topicIdx, dayIdx: dayIdx };
+      }
+
+      /* ---------- 儲存：進度、筆記、測驗結果存在瀏覽器 ---------- */
+      var STORE_KEY = "ds-course-github-v1";
+      var store = { done: {}, notes: {}, answers: {} };
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            store.done = parsed.done || {};
+            store.notes = parsed.notes || {};
+            store.answers = parsed.answers || {};
+          }
+        }
+      } catch (e) { /* 讀不到就用空白進度開始 */ }
+      function save() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+        catch (e) { /* 瀏覽器不允許儲存時，至少本次瀏覽可用 */ }
+      }
+
+      var selected = 0;
+      var tIdx = todayIndex();
+      if (tIdx >= 0 && tIdx < TOTAL_DAYS) selected = tIdx;
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+      function escCode(s) { return esc(s); }
+      function inlineCode(s) {
+        /* 把 `code` 形式的片段轉成 <code> */
+        return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
+      /* ---------- 進度列 ---------- */
+      function doneCount() {
+        var n = 0;
+        for (var k in store.done) if (store.done[k]) n++;
+        return n;
+      }
+      function renderProgress() {
+        var n = doneCount();
+        document.getElementById("progressFill").style.width =
+          (n / TOTAL_DAYS * 100) + "%";
+        document.getElementById("progressText").textContent =
+          "已完成 " + n + " / " + TOTAL_DAYS + " 天";
+      }
+
+      /* ---------- 今日課程卡 ---------- */
+      function renderToday() {
+        var card = document.getElementById("todayCard");
+        var ti = todayIndex();
+        var html = "";
+        if (ti === -1) {
+          var first = dayInfo(0);
+          html =
+            '<div class="t-main">' +
+            '<p class="t-label">課程將於 12/11（五）開始</p>' +
+            '<p class="t-title">先預習第一課：' + esc(first.topic.zh) + "</p>" +
+            '<p class="t-sub">' + esc(first.day.title) + "</p></div>" +
+            '<button class="btn" type="button" data-goto="0">打開第一課</button>';
+        } else if (ti >= TOTAL_DAYS) {
+          html =
+            '<div class="t-main">' +
+            '<p class="t-label">36 天課程已全部上線</p>' +
+            '<p class="t-title">複習模式：挑一天重做練習</p>' +
+            '<p class="t-sub">間隔複習是記住資料結構最有效的方法，從你最不熟的主題開始。</p></div>' +
+            '<button class="btn" type="button" data-goto="35">打開結業測驗</button>';
+        } else {
+          var info = dayInfo(ti);
+          var doneTag = store.done["d" + ti] ? "（已完成 ✓）" : "";
+          html =
+            '<div class="t-main">' +
+            '<p class="t-label">今日課程 · ' + fmtDate(dayDate(ti)) +
+            " · 第 " + (ti + 1) + " 天" + doneTag + "</p>" +
+            '<p class="t-title">' + esc(info.topic.zh) + " — " +
+            esc(info.day.title) + "</p>" +
+            '<p class="t-sub">' + esc(info.day.phase) + "</p></div>" +
+            '<button class="btn" type="button" data-goto="' + ti +
+            '">開始今天的課程</button>';
+        }
+        card.innerHTML = html;
+      }
+
+      /* ---------- 課表 ---------- */
+      function renderSchedule() {
+        var grid = document.getElementById("topicGrid");
+        var ti = todayIndex();
+        var html = "";
+        for (var t = 0; t < TOPICS.length; t++) {
+          var topic = TOPICS[t];
+          var firstIdx = t * 3;
+          var doneInTopic = 0;
+          for (var d = 0; d < 3; d++) {
+            if (store.done["d" + (firstIdx + d)]) doneInTopic++;
+          }
+          html += '<div class="topic-card"><h3>主題 ' + (t + 1) + "：" +
+            esc(topic.zh) + ' <span class="en">' + esc(topic.en) + "</span></h3>";
+          html += '<p class="t-dates">' + fmtDate(dayDate(firstIdx)) +
+            " – " + fmtDate(dayDate(firstIdx + 2)) + "</p>";
+          html += '<div class="day-chips">';
+          for (var k = 0; k < 3; k++) {
+            var idx = firstIdx + k;
+            var day = topic.days[k];
+            var isDone = !!store.done["d" + idx];
+            var state = "";
+            if (isDone) state = '<span class="d-state done">✓ 已完成</span>';
+            else if (idx === ti) state = '<span class="d-state today">今天</span>';
+            html += '<button class="day-chip' +
+              (idx === selected ? " selected" : "") +
+              '" type="button" data-day="' + idx + '">' +
+              '<span class="d-date">' + fmtDate(dayDate(idx)) + "</span>" +
+              '<span class="d-name">Day ' + (k + 1) + "：" +
+              esc(day.title) + "</span>" + state + "</button>";
+          }
+          html += "</div>";
+          html += '<p class="topic-progress">本主題進度：' +
+            doneInTopic + " / 3 天</p></div>";
+        }
+        grid.innerHTML = html;
+      }
+
+      /* ---------- 課程內容 ---------- */
+      function quizHtml(day, dayIdxGlobal) {
+        var html = "<h4>小測驗（點答案立刻看對錯）</h4>";
+        var answered = 0, correct = 0;
+        for (var i = 0; i < day.quiz.length; i++) {
+          var qid = "q" + dayIdxGlobal + "-" + i;
+          var q = day.quiz[i];
+          var picked = store.answers[qid];
+          html += '<div class="quiz-q"><p class="q-text">' + (i + 1) + ". " +
+            inlineCode(q.q) + '</p><div class="quiz-opts">';
+          for (var j = 0; j < q.opts.length; j++) {
+            var cls = "quiz-opt";
+            var disabled = "";
+            if (picked !== undefined && picked !== null) {
+              disabled = " disabled";
+              if (j === q.ans) cls += " correct";
+              else if (j === picked) cls += " wrong";
+            }
+            html += '<button class="' + cls + '" type="button" data-q="' +
+              qid + '" data-qday="' + dayIdxGlobal + '" data-qi="' + i +
+              '" data-opt="' + j + '"' + disabled + ">" +
+              esc(q.opts[j]) + "</button>";
+          }
+          html += "</div>";
+          if (picked !== undefined && picked !== null) {
+            answered++;
+            var ok = picked === q.ans;
+            if (ok) correct++;
+            html += '<p class="quiz-feedback show ' + (ok ? "ok" : "no") +
+              '">' + (ok ? "✓ 答對了！" : "✗ 答錯了，正確答案已標成綠色。") +
+              " " + esc(q.why) + "</p>";
+          } else {
+            html += '<p class="quiz-feedback" id="fb-' + qid + '"></p>';
+          }
+          html += "</div>";
+        }
+        html += '<p class="quiz-score">本日測驗：答對 ' + correct + " / " +
+          day.quiz.length + " 題</p>";
+        return html;
+      }
+
+      function renderLesson() {
+        var info = dayInfo(selected);
+        var day = info.day;
+        var topic = info.topic;
+        var isDone = !!store.done["d" + selected];
+        var html = "";
+        html += '<div class="lesson-head"><div class="l-main"><h3>主題 ' +
+          (info.topicIdx + 1) + "：" + esc(topic.zh) + " — " +
+          esc(day.title) + "</h3>" +
+          '<p class="lesson-meta">' + esc(topic.en) + " · " +
+          fmtDate(dayDate(selected)) + " · 課程第 " + (selected + 1) +
+          " 天 / 共 36 天</p></div>" +
+          '<div class="day-nav">' +
+          '<button class="btn" type="button" id="prevDay"' +
+          (selected === 0 ? " disabled" : "") + ">← 上一天</button>" +
+          '<button class="btn" type="button" id="nextDay"' +
+          (selected === TOTAL_DAYS - 1 ? " disabled" : "") +
+          ">下一天 →</button></div></div>";
+
+        html += '<div class="phase-banner"><strong>' + esc(day.phase) +
+          "</strong></div>";
+
+        html += "<h4>今日重點</h4><ul class=\"points\">";
+        for (var i = 0; i < day.points.length; i++) {
+          html += "<li>" + inlineCode(day.points[i]) + "</li>";
+        }
+        html += "</ul>";
+
+        html += '<div class="code-block"><div class="code-label">' +
+          esc(day.pyLabel) + "</div><pre>" + escCode(day.py) + "</pre></div>";
+        html += '<div class="code-block"><div class="code-label">' +
+          esc(day.cppLabel) + "</div><pre>" + escCode(day.cpp) + "</pre></div>";
+
+        html += '<div class="key-note"><strong>記住這一句</strong>' +
+          esc(day.note) + "</div>";
+
+        html += quizHtml(day, selected);
+
+        html += '<div class="complete-row">' +
+          '<button class="btn ' + (isDone ? "btn-done" : "btn-primary") +
+          '" type="button" id="completeBtn">' +
+          (isDone ? "✓ 已標記完成（再點一次取消）" : "標記今天完成") +
+          "</button></div>";
+
+        html += '<div class="notes-area">' +
+          '<label for="dayNotes">我的筆記（會自動存在這個瀏覽器）</label>' +
+          '<textarea id="dayNotes" placeholder="把今天的重點、卡住的地方、或自己的例子寫在這裡…">' +
+          esc(store.notes["d" + selected] || "") + "</textarea>" +
+          '<p class="notes-saved" id="notesSaved"></p></div>';
+
+        document.getElementById("lessonCard").innerHTML = html;
+
+        var prev = document.getElementById("prevDay");
+        var next = document.getElementById("nextDay");
+        if (prev) prev.addEventListener("click", function () { selectDay(selected - 1); });
+        if (next) next.addEventListener("click", function () { selectDay(selected + 1); });
+        var comp = document.getElementById("completeBtn");
+        if (comp) comp.addEventListener("click", function () {
+          var key = "d" + selected;
+          if (store.done[key]) delete store.done[key];
+          else store.done[key] = true;
+          save();
+          renderAll();
+          document.getElementById("lessonSection")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        var ta = document.getElementById("dayNotes");
+        if (ta) ta.addEventListener("input", function () {
+          store.notes["d" + selected] = ta.value;
+          save();
+          var msg = document.getElementById("notesSaved");
+          if (msg) msg.textContent = "已儲存 ✓";
+        });
+      }
+
+      function renderAll() {
+        renderProgress();
+        renderToday();
+        renderSchedule();
+        renderLesson();
+      }
+
+      function selectDay(idx) {
+        if (idx < 0 || idx >= TOTAL_DAYS) return;
+        selected = idx;
+        renderSchedule();
+        renderLesson();
+        document.getElementById("lessonSection")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ---------- 全域點擊（課表、今日卡、測驗） ---------- */
+      document.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== document) {
+          if (t.getAttribute && t.getAttribute("data-day") !== null &&
+              t.getAttribute("data-day") !== undefined &&
+              t.classList.contains("day-chip")) {
+            selectDay(parseInt(t.getAttribute("data-day"), 10));
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-goto")) {
+            selectDay(parseInt(t.getAttribute("data-goto"), 10));
+            return;
+          }
+          if (t.classList && t.classList.contains("quiz-opt")) {
+            var qid = t.getAttribute("data-q");
+            store.answers[qid] =
+              parseInt(t.getAttribute("data-opt"), 10);
+            save();
+            renderLesson();
+            return;
+          }
+          t = t.parentNode;
+        }
+      });
+
+      document.getElementById("jumpTodayBtn")
+        .addEventListener("click", function () {
+          var ti = todayIndex();
+          var target = (ti >= 0 && ti < TOTAL_DAYS) ? ti : 0;
+          selectDay(target);
+        });
+
+      /* ---------- 啟動 ---------- */
+      try {
+        renderAll();
+        var fbEl = document.getElementById("fallback");
+        if (fbEl) fbEl.classList.add("hidden");
+      } catch (err) {
+        /* 互動版啟動失敗時，保留靜態後備內容讓課程照樣能讀 */
+        var gridEl = document.getElementById("topicGrid");
+        if (gridEl) {
+          gridEl.innerHTML =
+            "<p>互動版載入失敗，請重新整理頁面；下方的靜態課程內容仍可閱讀。</p>";
+        }
+      }
+    </script>
+  </body>
+</html>
